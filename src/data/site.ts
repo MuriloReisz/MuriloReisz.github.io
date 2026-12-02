@@ -22,6 +22,10 @@ export const site = {
   // (the Person structured data and /llms.txt), so it is in the third person.
   summary:
     'Murilo Reis is an AI & Automation Engineer in Cork, Ireland, and co-founder of Cork AI Consulting.',
+  // What this site is for, as against the company's own site. Read by
+  // /llms.txt, right after the summary.
+  scope:
+    'This is his personal site. It holds his portfolio, his CV and his freelance or contract services.',
 
   // Facts for the structured data in Layout.astro. Not shown on a page.
   portrait: '/images/portrait.jpg',
@@ -29,11 +33,12 @@ export const site = {
   countryCode: 'IE',
   // The company. `schemaId` is the "@id" its own site gives itself in its
   // structured data, so pointing at it tells a search engine the two sites
-  // mean the same business.
+  // mean the same business. `desc` is its one line in /llms.txt.
   company: {
     name: 'Cork AI Consulting',
     url: 'https://www.corkaiconsulting.ie',
     schemaId: 'https://www.corkaiconsulting.ie/#business',
+    desc: 'The consultancy he co-founded.',
   },
 
   email: 'muriloarielreisz@gmail.com',
@@ -95,6 +100,21 @@ export function bookingFor(fallbackAnchor: string): BookingLink {
   }
   return { href: url, attrs: { target: '_blank', rel: 'noopener' } };
 }
+
+// The pages worth pointing an AI assistant at, each with one plain line saying
+// what is on it. Read by /llms.txt (src/pages/llms.txt.ts), which adds the
+// case studies itself from projects.ts. Third person and facts only: an
+// assistant quotes these lines as they are.
+export const keyPages = [
+  { label: 'Home', href: '/', desc: 'Who he is, what he builds and how to get in touch.' },
+  { label: 'Portfolio', href: '/work/', desc: 'Every case study on one page, with search and a filter by tool.' },
+  { label: 'CV', href: '/cv/', desc: 'Experience, skills, education and languages, with a PDF and DOCX download.' },
+  { label: 'AI services', href: '/ai-services/', desc: 'His freelance or contract AI offer: a paid assessment, then an optional build and monthly support.' },
+  { label: 'Analytics services', href: '/services/', desc: 'His freelance or contract analytics offer: a paid diagnostic, a fixed-scope build and an optional retainer.' },
+  { label: 'Playground', href: '/playground/', desc: 'Six interactive data models that run in the browser.' },
+  // Built and deployed from another repository; this line is that page's own description.
+  { label: 'Ireland house prices dashboard', href: '/ireland-house-prices/', desc: 'Median sale prices for every county in Ireland since 2010, from the official Residential Property Price Register.' },
+];
 
 // Primary navigation ("Services" mega-menu targets each real route).
 // /meetup is intentionally not listed: the page still builds and is reachable
