@@ -88,7 +88,7 @@ export const proof: ProofItem[] = [
     kind: 'Co-founder',
     headline: 'Cork AI Consulting',
     body:
-      'I co-run an AI and automation consultancy for Irish SMEs. Our first AI Opportunity Assessment was delivered to a client in August 2026.',
+      'I co-run an AI and automation consultancy for Irish SMEs. Our first AI Assessment was delivered to a client in August 2026.',
     verify: { label: 'Visit corkaiconsulting.ie', href: 'https://corkaiconsulting.ie' },
   },
   {

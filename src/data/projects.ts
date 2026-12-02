@@ -144,7 +144,7 @@ export const projects: Project[] = [
   {
     slug: 'ai-opportunity-assessment',
     trace: true,
-    title: 'AI Opportunity Assessment Engine',
+    title: 'AI Assessment Engine',
     eyebrow: 'CLAUDE API · AGENTS · PYTHON',
     org: 'Cork AI Consulting',
     brand: { wordmark: 'Assessment Engine', accent: '#0f8a6c', accent2: '#3fb894' },
@@ -157,7 +157,7 @@ export const projects: Project[] = [
     seoDescription:
       'An agent that turns a discovery-call transcript into a client-branded, ROI-backed report, with an honesty check that blocks any unsupported claim.',
     lead:
-      'Cork AI Consulting sells one entry product: a paid AI Opportunity Assessment that finds where a business loses time and money and prices the fix. Writing each report by hand was slow and its quality depended on the writer. I built the engine that drafts it from the call itself, and a gate that refuses to let it overclaim.',
+      'Cork AI Consulting sells one entry product: a paid AI Assessment that finds where a business loses time and money and prices the fix. Writing each report by hand was slow and its quality depended on the writer. I built the engine that drafts it from the call itself, and a gate that refuses to let it overclaim.',
     cover: '/images/dash/ai-opportunity-assessment.svg',
     coverAlt:
       'Architecture diagram: discovery-call transcript flows into extraction, opportunity sizing and an honesty gate before rendering a client-branded report.',
