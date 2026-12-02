@@ -108,7 +108,16 @@ export const experience: Role[] = [
 export const education = {
   name: 'Bachelor’s — Analysis &amp; Development of Systems',
   meta: 'FIAP · São Paulo · 2022–2024',
+  /** The school on its own, for structured data (Person.alumniOf). */
+  school: 'FIAP',
+  schoolFullName: 'Faculdade de Informática e Administração Paulista',
   note: 'Final-year project <a href="/work/ocean-drones/">Ocean Drones</a>: a full-stack platform for autonomous underwater drones with real-time sensor ingestion and scikit-learn / TensorFlow models.',
 };
 
 export const languages = 'Portuguese (native) · English C2 · Spanish C1 · French B2 · Italian B2';
+
+/** The language names alone ("Portuguese", "English", …), for structured data
+    (Person.knowsLanguage). Read off the line above, so the two cannot drift. */
+export const languageNames = languages
+  .split(' · ')
+  .map((l) => l.replace(/\s+(\(.+\)|[ABC][12])$/, ''));

@@ -18,6 +18,23 @@ export const site = {
   location: 'Cork City, Ireland',
   tagline:
     'AI agents, automation and data pipelines that turn messy operational data and manual processes into systems people rely on every day.',
+  // Who he is, in one sentence. Read by search engines and AI assistants
+  // (the Person structured data and /llms.txt), so it is in the third person.
+  summary:
+    'Murilo Reis is an AI & Automation Engineer in Cork, Ireland, and co-founder of Cork AI Consulting.',
+
+  // Facts for the structured data in Layout.astro. Not shown on a page.
+  portrait: '/images/portrait.jpg',
+  locality: 'Cork',
+  countryCode: 'IE',
+  // The company. `schemaId` is the "@id" its own site gives itself in its
+  // structured data, so pointing at it tells a search engine the two sites
+  // mean the same business.
+  company: {
+    name: 'Cork AI Consulting',
+    url: 'https://www.corkaiconsulting.ie',
+    schemaId: 'https://www.corkaiconsulting.ie/#business',
+  },
 
   email: 'muriloarielreisz@gmail.com',
   phone: '+353 87 384 1528',

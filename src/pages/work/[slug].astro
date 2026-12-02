@@ -79,7 +79,7 @@ const pageTitle = `${project.seoTitle ?? project.title} | ${site.name}`;
 const pageDesc = project.seoDescription ?? project.summary;
 ---
 
-<Layout title={pageTitle} description={pageDesc} ogImage={project.cover} wide>
+<Layout title={pageTitle} description={pageDesc} ogImage={project.cover} project={project} wide>
   <div class="cse-reader">
     <div class="reader__bar cse-bar">
       <a class="reader__back" href="/work/">
