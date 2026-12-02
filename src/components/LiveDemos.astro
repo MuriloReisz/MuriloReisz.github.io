@@ -1,0 +1,73 @@
+---
+// ---------------------------------------------------------------------------
+// LiveDemos — the grid of live demos on /work (anchor #demos).
+//
+// Each demo is built and deployed from its own public repository and served
+// under this domain (or on GitHub), so it is not a case study: no impact
+// figures, just what it is, a screenshot, and two links. Data: liveDemos in
+// src/data/site.ts. Styles are scoped to this component (namespace .ld-*).
+// ---------------------------------------------------------------------------
+import { liveDemos } from '../data/site';
+const external = (href: string) => href.startsWith('http');
+---
+
+<section class="ld" id="demos" aria-labelledby="ld-h">
+  <div class="ld__head">
+    <div class="eyebrow eyebrow--mono">Live demos</div>
+    <h2 class="ld__h" id="ld-h">Things you can open and try right now.</h2>
+    <p class="ld__sub">Each one runs in your browser from its own public repository. They use public data or made-up businesses, and every page says which.</p>
+  </div>
+  <ul class="ld__grid">
+    {liveDemos.map((d, i) => (
+      <li class="ld__card">
+        <div class="ld__media">
+          <img src={d.image} alt={d.alt} width="1200" height="900" loading={i < 3 ? 'eager' : 'lazy'} decoding="async" />
+        </div>
+        <div class="ld__body">
+          <p class="ld__kind">{d.kind}</p>
+          <h3 class="ld__title">
+            <a class="ld__link" href={d.href} {...(external(d.href) ? { rel: 'noopener' } : {})}>{d.title}</a>
+          </h3>
+          <p class="ld__desc">{d.desc}</p>
+          <p class="ld__foot">
+            <span class="ld__open">{external(d.href) ? 'Open on GitHub ↗' : 'Open the demo →'}</span>
+            {!external(d.href) && <a class="ld__repo" href={d.repo} rel="noopener">Source ↗</a>}
+          </p>
+        </div>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .ld { padding: 8px 0 24px; }
+  .ld__head { max-width: 720px; margin-bottom: 26px; }
+  .ld__head .eyebrow { color: var(--color-primary); font-size: 12px; }
+  .ld__h { font-family: var(--font-display); font-size: clamp(28px, 3.4vw, 40px); line-height: 1.1; letter-spacing: -0.8px; font-weight: 600; color: var(--color-ink); margin-top: 8px; }
+  .ld__sub { margin-top: 10px; font-size: 16px; line-height: 1.55; color: var(--color-ink-80); }
+  .ld__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+  .ld__card {
+    position: relative; display: flex; flex-direction: column; overflow: hidden;
+    border: 2px solid var(--color-ink); border-radius: var(--radius-hard);
+    background: var(--surface-card); box-shadow: var(--hard-shadow-sm);
+    transition: box-shadow 0.2s var(--reveal-ease), transform 0.2s var(--reveal-ease), border-color 0.2s ease;
+  }
+  .ld__card:hover, .ld__card:focus-within { border-color: var(--color-primary); box-shadow: var(--hard-shadow); transform: translate(-3px, -3px); }
+  .ld__media { aspect-ratio: 4 / 3; overflow: hidden; background: var(--color-parchment); border-bottom: 1px solid var(--color-divider-soft); }
+  .ld__media img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; transition: transform 0.55s var(--reveal-ease); }
+  .ld__card:hover .ld__media img { transform: scale(1.03); }
+  .ld__body { display: flex; flex-direction: column; gap: 8px; padding: 20px 22px 22px; flex: 1 1 auto; }
+  .ld__kind { font-size: 12.5px; color: var(--color-primary); font-weight: 500; }
+  .ld__title { font-family: var(--font-display); font-size: 21px; line-height: 1.2; letter-spacing: -0.4px; font-weight: 600; color: var(--color-ink); }
+  .ld__link::after { content: ""; position: absolute; inset: 0; z-index: 2; }
+  .ld__link:hover { color: var(--color-primary); }
+  .ld__link:focus-visible { outline: none; }
+  .ld__desc { font-size: 15px; line-height: 1.55; color: var(--color-ink-80); }
+  .ld__foot { margin-top: auto; padding-top: 8px; display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 14px; }
+  .ld__open { font-weight: 600; color: var(--color-ink); }
+  .ld__repo { position: relative; z-index: 3; color: var(--color-ink-48); }
+  .ld__repo:hover { color: var(--color-primary); }
+  @media (max-width: 1000px) { .ld__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .ld__grid { grid-template-columns: minmax(0, 1fr); } }
+  @media (prefers-reduced-motion: reduce) { .ld__card, .ld__media img { transition: none; } .ld__card:hover { transform: none; } }
+</style>
