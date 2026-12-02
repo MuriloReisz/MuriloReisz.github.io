@@ -2,6 +2,8 @@
 //  Client interactions (framework-free). Bundled by Astro.
 // ============================================================
 import { $, $$, clamp01, debounce, prefersReduced } from './dom';
+import { analyticsOn } from '../data/site';
+import { CONSENT_NO, CONSENT_YES, needsAnswer, setAnalytics } from './analytics';
 
 const root = document.documentElement;
 
@@ -356,14 +358,20 @@ $$<HTMLFormElement>('form.cta__form').forEach((form) => {
   });
 });
 
-/* ---------- Cookie consent ---------- */
+/* ---------- Cookie consent ----------
+   The answer is stored as before. What it switches on lives in analytics.ts:
+   nothing while site.analyticsId is '', Google Analytics once an id is set. */
 const consent = $('#consentBanner');
 try {
-  if (!localStorage.getItem('consent')) consent?.removeAttribute('hidden');
+  if (needsAnswer(localStorage.getItem('consent'))) consent?.removeAttribute('hidden');
 } catch {}
-const setConsent = (v: string) => { try { localStorage.setItem('consent', v); } catch {}; consent?.setAttribute('hidden', ''); };
-$('#consentAccept')?.addEventListener('click', () => setConsent('granted'));
-$('#consentDecline')?.addEventListener('click', () => setConsent('denied'));
+const setConsent = (granted: boolean) => {
+  try { localStorage.setItem('consent', granted ? CONSENT_YES : CONSENT_NO); } catch {};
+  consent?.setAttribute('hidden', '');
+  setAnalytics(granted);
+};
+$('#consentAccept')?.addEventListener('click', () => setConsent(true));
+$('#consentDecline')?.addEventListener('click', () => setConsent(false));
 $('#cookieSettings')?.addEventListener('click', (e) => { e.preventDefault(); consent?.removeAttribute('hidden'); });
 
 /* ---------- Modal focus management ----------
@@ -696,10 +704,13 @@ addEventListener('keydown', (e) => {
 /* ---------- Console signature ----------
    On a site with no analytics, the console is the one place a developer
    visitor expects to be spoken to — and the only honest place to point out
-   that the network tab really is empty. */
+   that the network tab really is empty. With site.analyticsId set the claim
+   changes to the one that is then true: nothing loads before Accept. */
 console.log(
   '%cMURILO REIS%c  AI & Automation Engineer · Co-Founder, Cork AI Consulting · Cork City, Ireland\n' +
-    '%cThis page ships no analytics. Check the network tab — that claim is falsifiable.\n' +
+    (analyticsOn
+      ? '%cAnalytics stays off unless you press Accept. Check the network tab: that claim is falsifiable.\n'
+      : '%cThis page ships no analytics. Check the network tab — that claim is falsifiable.\n') +
     'Built with Astro and no UI framework. Charts, palette and demos are all hand-rolled.\n' +
     'Curious? Press ⌘K and type "blueprint". Hiring? muriloarielreisz@gmail.com',
   'font: 700 16px/1.4 ui-sans-serif, system-ui; color: #6d5ef0',

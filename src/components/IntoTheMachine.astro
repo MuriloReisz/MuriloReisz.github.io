@@ -25,7 +25,7 @@
 //
 // If WebGL is unavailable the poster underneath is simply what stays.
 import '../styles/intro.css';
-import { site, bookingFor } from '../data/site';
+import { analyticsOn, site, bookingFor } from '../data/site';
 import { projects } from '../data/projects';
 
 const { href: bookHref, attrs: bookAttrs } = bookingFor('/#contact');
@@ -41,7 +41,9 @@ const stats = [
   `Case studies: ${projects.length}`,
   'Built with: Astro + Three.js',
   'Scene: procedural point cloud, no 3D scan',
-  'Analytics: none',
+  // Stays a plain statement of fact in both states: with site.analyticsId set,
+  // "none" would be the one invented line on this readout.
+  analyticsOn ? 'Analytics: only if you accept' : 'Analytics: none',
 ];
 ---
 

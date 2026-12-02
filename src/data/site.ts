@@ -72,12 +72,49 @@ export const site = {
   bookingUrl: 'https://cal.com/murilo-reis-bzl0er/discoverycall?utm_source=website&utm_medium=cta&utm_campaign=muriloreisz-com',
   advisorUrl: '',  // e.g. a custom GPT / chatbot link for the "Ask the AI Advisor" button
 
+  // Google Analytics 4. Off while this is ''.
+  //
+  // Empty means no analytics at all: no Google code in any built file, no
+  // Google Analytics host in the security policy, and the consent notice,
+  // the legal pop-up and /privacy read exactly as they did before this
+  // setting existed.
+  //
+  // Paste a measurement id (it looks like G-ABC123XYZ9, from the web data
+  // stream of a GA4 property) and the next build switches three things on
+  // together: the loader in scripts/analytics.ts, the Google hosts in the
+  // policy that tools/csp.mjs writes, and the wording that tells visitors
+  // about it. Even then nothing is loaded until a visitor presses Accept.
+  //
+  // tools/csp.mjs reads the line below as text, so keep the id on that line.
+  analyticsId: '',
+
   /** Last review date for the privacy copy — used by /privacy and the
       short version in the legal modal, so the two cannot drift apart. */
   privacyUpdated: '27 August 2026',
+  /** The date shown instead while analyticsId is set, because the privacy copy
+      is different then. Set it to the day you paste the id. */
+  privacyUpdatedWithAnalytics: '2 December 2026',
 
   year: 2026,
 } as const;
+
+/** `site.analyticsId` as a plain string. The `as const` above types it as the
+    literal '', which makes every comparison against it look pointless to
+    TypeScript. */
+export const analyticsId: string = site.analyticsId;
+
+/** Is Google Analytics part of this build? Decides both what ships (the
+    loader) and what the pages say about it. */
+export const analyticsOn = analyticsId !== '';
+
+/** The second cookie Google Analytics sets: "_ga_" plus the id without its
+    "G-". Named in the privacy copy, next to "_ga". */
+export const analyticsSessionCookie = `_ga_${analyticsId.replace(/^G-/, '')}`;
+
+/** The "Last updated" date for the privacy copy that is being shown. */
+export const privacyDate: string = analyticsOn
+  ? site.privacyUpdatedWithAnalytics
+  : site.privacyUpdated;
 
 /** A resolved booking link: where it goes, plus the anchor attrs it needs. */
 export type BookingLink = { href: string; attrs: Record<string, string> };
