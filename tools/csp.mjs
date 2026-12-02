@@ -7,8 +7,8 @@
 // Layout.astro and a hand-written hash would silently block it. Run after
 // `astro build` (the npm build script does this).
 //
-// External origins allowed: Google Fonts (CSS + font files) and FormSubmit
-// (form posts). Everything else the site loads is its own.
+// External origin allowed: FormSubmit (form posts). Everything else the site
+// loads is its own, fonts included (public/fonts).
 //
 // One exception, and only when it is switched on: Google Analytics. While
 // `analyticsId` in src/data/site.ts is '' the policy is exactly the one above.
@@ -65,8 +65,8 @@ for (const file of htmlFiles(DIST)) {
   const policy = [
     "default-src 'self'",
     `script-src 'self' ${hashes.join(' ')}`.trim() + GA_SCRIPT,
-    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-    "font-src 'self' https://fonts.gstatic.com",
+    "style-src 'self' 'unsafe-inline'",
+    "font-src 'self'",
     `img-src 'self' data:${GA_HOSTS}`,
     `connect-src 'self'${GA_HOSTS}`,
     "form-action 'self' https://formsubmit.co",

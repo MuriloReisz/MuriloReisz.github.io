@@ -3,8 +3,8 @@
 // modal and admit on screen that it was placeholder text.
 //
 // Everything below is written from what the site actually does, verified in the
-// source: FormSubmit is the only endpoint any form posts to, Google Fonts is the
-// only third party contacted on a normal page load, five keys are written to
+// source: FormSubmit is the only endpoint any form posts to, no third party is
+// contacted on a normal page load (the fonts are served from this site), five keys are written to
 // localStorage, and no analytics is installed at all. If any of that changes,
 // this page has to change with it.
 //
@@ -191,11 +191,6 @@ import { analyticsOn, analyticsSessionCookie, privacyDate, site } from '../data/
                 </tr>
               </thead>
               <tbody>
-                <tr>
-                  <td>Google Fonts</td>
-                  <td>Every page load</td>
-                  <td>Your IP address and browser, because the Inter typeface is requested from Google’s servers</td>
-                </tr>
                 <tr>
                   <td>FormSubmit</td>
                   <td>Only when you submit a form</td>

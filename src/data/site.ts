@@ -90,7 +90,7 @@ export const site = {
 
   /** Last review date for the privacy copy — used by /privacy and the
       short version in the legal modal, so the two cannot drift apart. */
-  privacyUpdated: '27 August 2026',
+  privacyUpdated: '2 December 2026',
   /** The date shown instead while analyticsId is set, because the privacy copy
       is different then. Set it to the day you paste the id. */
   privacyUpdatedWithAnalytics: '2 December 2026',
