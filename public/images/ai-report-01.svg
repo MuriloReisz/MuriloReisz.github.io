@@ -10,12 +10,12 @@
     <rect width="1400" height="800" fill="url(#cg)"/>
     <rect x="70" y="64" width="64" height="64" rx="15" fill="url(#badge)"/>
     <path d="M82 96 L92 76 L99 88 L108 76" fill="none" stroke="#ffffff" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="70" y="220" font-family="Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="3" fill="#a78bfa">AI TOOLS ASSESSMENT</text>
-    <text x="70" y="286" font-family="Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="52" font-weight="700" letter-spacing="-1.4" fill="#ffffff">Your AI Tools Assessment</text>
+    <text x="70" y="220" font-family="Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="3" fill="#a78bfa">AI ASSESSMENT</text>
+    <text x="70" y="286" font-family="Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="52" font-weight="700" letter-spacing="-1.4" fill="#ffffff">Your AI Assessment</text>
     <text x="70" y="332" font-family="Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="21" fill="#c9c5e0">Where the hours are going, and what gets them back.</text>
     <line x1="70" y1="400" x2="380" y2="400" stroke="#3a3560" stroke-width="1.4"/>
     <text x="70" y="446" font-family="Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="15" fill="#8f8ab8">Prepared for</text>
     <text x="70" y="474" font-family="Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="19" font-weight="600" fill="#ffffff">Your business name</text>
     <text x="70" y="520" font-family="Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="15" fill="#8f8ab8">Prepared by</text>
     <text x="70" y="548" font-family="Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="19" font-weight="600" fill="#ffffff">Murilo Reis &#183; Data &amp; AI</text>
-    <g opacity="0.55"><circle cx="52" cy="760" r="4" fill="#6d5ef0"/><text x="66" y="764" font-family="Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="13" fill="#ffffff">Murilo Reis &#183; AI Tools Assessment</text><text x="1348" y="764" text-anchor="end" font-family="Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="13" fill="#ffffff">1 / 9</text></g></svg>
+    <g opacity="0.55"><circle cx="52" cy="760" r="4" fill="#6d5ef0"/><text x="66" y="764" font-family="Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="13" fill="#ffffff">Murilo Reis &#183; AI Assessment</text><text x="1348" y="764" text-anchor="end" font-family="Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="13" fill="#ffffff">1 / 9</text></g></svg>
