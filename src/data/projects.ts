@@ -92,6 +92,10 @@ export interface Project {
   org: string;
   period: string;
   year: number;
+  /** The day this case study last really changed, as YYYY-MM-DD. Becomes its
+      <lastmod> in the sitemap. Leave it out when unsure: no date is better
+      than a guessed one. */
+  updated?: string;
   readMinutes: number;
   tags: ToolKey[];
   summary: string;
