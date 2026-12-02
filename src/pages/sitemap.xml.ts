@@ -9,8 +9,8 @@ import { projects } from '../data/projects';
  * Static routes carry a priority; case studies are derived from the data, so
  * adding a project adds its sitemap entry automatically.
  *
- * /meetup is deliberately absent: it advertises an event with no date, time or
- * venue yet, so it is noindex until there is one. Add it back with the date.
+ * /meetup is deliberately absent and noindex: the meetup's own page is on
+ * corkaiconsulting.ie, and this one only keeps already-shared links working.
  */
 interface Entry {
   path: string;

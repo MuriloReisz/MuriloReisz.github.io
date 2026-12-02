@@ -55,8 +55,8 @@ export const site = {
 
   // Booking + chat integrations.
   //
-  // bookingUrl drives every "Book a call" CTA on the site at once — 22 of them,
-  // across both service pages, the meetup RSVP and the hero. Set it to '' and
+  // bookingUrl drives every "Book a call" CTA on the site at once, across both
+  // service pages and the hero (the meetup's buttons go to Eventbrite). Set it to '' and
   // they all fall back to that page's own contact anchor, so nothing breaks;
   // the buttons just scroll instead of booking. A 'mailto:' also works and
   // correctly gets no target="_blank".
@@ -155,7 +155,7 @@ export const keyPages = [
 
 // Primary navigation ("Services" mega-menu targets each real route).
 // /meetup is intentionally not listed: the page still builds and is reachable
-// by URL, but it announces an event with no date yet. Re-add it with the date.
+// by URL, but the meetup's own page is on corkaiconsulting.ie.
 export const nav = {
   aboutMenu: [
     { label: 'Portfolio', href: '/work/' },

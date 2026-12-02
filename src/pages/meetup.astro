@@ -1,18 +1,19 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { site, bookingFor } from '../data/site';
+import { site } from '../data/site';
 
-const { href: rsvpHref, attrs: rsvpAttrs } = bookingFor('/#contact');
+// Tickets are sold on Eventbrite: €5 since 1 December 2026, and the buyer pays Eventbrite's fee.
+const rsvpHref = 'https://www.eventbrite.ie/e/ai-for-business-cork-meetup-tickets-1998635150537';
+const rsvpAttrs = { target: '_blank', rel: 'noopener' };
 ---
 
 <!--
-  Kept out of the nav, the ⌘K palette and the sitemap, and served noindex,
-  because the page advertises an event whose date, time and venue are all still
-  "announced soon". It builds and stays reachable by URL so any link already
-  shared keeps working. When there is a real date: fill in the three mt-row
-  values below, drop the `noindex`, and add the page back in src/data/site.ts
-  (nav.servicesMenu + nav.mobile), src/scripts/site.ts (the ⌘K INDEX) and
-  src/pages/sitemap.xml.ts.
+  Kept out of the nav, the ⌘K palette and the sitemap, and served noindex: the
+  meetup's own page is corkaiconsulting.ie/ai-for-business-cork-meetup, and the
+  tickets are on Eventbrite. This page stays reachable by URL so any link
+  already shared keeps working. After each meetup, move the date in the hero
+  note, the "Next meetup" heading, the Date row, the FAQ and the final call to
+  action.
 -->
 <Layout title="Meetup" noindex>
 
@@ -21,14 +22,14 @@ const { href: rsvpHref, attrs: rsvpAttrs } = bookingFor('/#contact');
     <div class="inner center">
       <div class="eyebrow reveal">{site.location} &middot; AI for Business</div>
       <h1 class="mt-hero__title" data-reveal-words>Give your team back <span class="accent">5+ hours a week</span> with AI.</h1>
-      <p class="mt-hero__lead reveal">A free monthly meetup for owner-run businesses across {site.location}. No jargon, no sales pitch. Just the practical AI tools that cut the admin eating your week, shown working on real business tasks.</p>
+      <p class="mt-hero__lead reveal">A monthly meetup for owner-run businesses across {site.location}, €5 a ticket. No jargon, no sales pitch. Just the practical AI tools that cut the admin eating your week, shown working on real business tasks.</p>
       <div class="mt-cta reveal">
         <a class="pill pill--primary" data-rsvp data-magnetic href={rsvpHref} {...rsvpAttrs}>Reserve your seat</a>
         <a class="pill pill--ghost" href="#meetup-format">See how a night runs</a>
       </div>
-      <p class="mt-note reveal" data-rsvp-note>The next date and venue are being confirmed. Reserve your seat now and we&rsquo;ll email you the details first.</p>
+      <p class="mt-note reveal" data-rsvp-note>Next one: Saturday 12 December, 6:30 to 8:00pm, at the Maldron South Mall. Tickets are &euro;5 on Eventbrite.</p>
       <div class="mt-meta reveal">
-        <span class="mt-meta__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12V7a2 2 0 0 0-2-2h-5L3 15l6 6L18 12z"/><circle cx="8.5" cy="8.5" r="1.2"/></svg>Free to attend</span>
+        <span class="mt-meta__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12V7a2 2 0 0 0-2-2h-5L3 15l6 6L18 12z"/><circle cx="8.5" cy="8.5" r="1.2"/></svg>&euro;5 a ticket</span>
         <span class="mt-meta__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s7-5.5 7-11.5a7 7 0 0 0-14 0c0 6 7 11.5 7 11.5z"/><circle cx="12" cy="10" r="3"/></svg>Monthly in {site.location}</span>
         <span class="mt-meta__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Around 90 minutes</span>
         <span class="mt-meta__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg>Bring a laptop</span>
@@ -53,7 +54,7 @@ const { href: rsvpHref, attrs: rsvpAttrs } = bookingFor('/#contact');
         </div>
         <div class="stat">
           <span class="stat__n" data-counter-to="90" data-counter-suffix=" min">90 min</span>
-          <span class="stat__l">start to finish, once a month, free to attend</span>
+          <span class="stat__l">start to finish, once a month, &euro;5 a ticket</span>
         </div>
       </div>
       <div class="mt-feats" data-stagger>
@@ -106,24 +107,24 @@ const { href: rsvpHref, attrs: rsvpAttrs } = bookingFor('/#contact');
   <section class="tile tile--white center" id="meetup-details">
     <div class="inner center">
       <div class="eyebrow sreveal">Next meetup</div>
-      <h2 class="mt-h2" data-reveal-words>{site.location}, once a month. The next date is on its way.</h2>
-      <p class="mt-sub sreveal">Reserve a seat and you&rsquo;ll be first to hear the date and venue, and first in line for one of the early spots.</p>
+      <h2 class="mt-h2" data-reveal-words>{site.location}, once a month. Next: Saturday 12 December.</h2>
+      <p class="mt-sub sreveal">Seats are limited, so book your ticket on Eventbrite.</p>
       <div class="mt-card sreveal">
         <div class="mt-row">
           <span class="mt-row__k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="17" rx="2"/><path d="M8 2.5v4M16 2.5v4M3 9.5h18"/></svg>Date</span>
-          <span class="mt-row__v"><span class="mt-tbc">Announced soon</span></span>
+          <span class="mt-row__v">Saturday 12 December 2026</span>
         </div>
         <div class="mt-row">
           <span class="mt-row__k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Time</span>
-          <span class="mt-row__v"><span class="mt-tbc">Evening, to be confirmed</span></span>
+          <span class="mt-row__v">6:30 to 8:00pm</span>
         </div>
         <div class="mt-row">
           <span class="mt-row__k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s7-5.5 7-11.5a7 7 0 0 0-14 0c0 6 7 11.5 7 11.5z"/><circle cx="12" cy="10" r="3"/></svg>Venue</span>
-          <span class="mt-row__v"><span class="mt-tbc">City centre, announced soon</span></span>
+          <span class="mt-row__v">Maldron South Mall, Cork</span>
         </div>
         <div class="mt-row">
           <span class="mt-row__k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12V7a2 2 0 0 0-2-2h-5L3 15l6 6L18 12z"/><circle cx="8.5" cy="8.5" r="1.2"/></svg>Cost</span>
-          <span class="mt-row__v">Free</span>
+          <span class="mt-row__v">&euro;5 a ticket</span>
         </div>
       </div>
       <div class="mt-cta sreveal">
@@ -137,7 +138,7 @@ const { href: rsvpHref, attrs: rsvpAttrs } = bookingFor('/#contact');
     <div class="inner center">
       <div class="eyebrow sreveal">Your hosts</div>
       <h2 class="mt-h2" data-reveal-words>Two local consultants who do this for a living.</h2>
-      <p class="mt-sub sreveal">On our paid work we guarantee 5+ hours a week saved, or your money back. The meetup is where we show a slice of that, for free.</p>
+      <p class="mt-sub sreveal">On our paid work we guarantee 5+ hours a week saved, or your money back. The meetup is where we show a slice of that.</p>
       <div class="mt-hosts" data-stagger>
         <div class="mt-host sreveal" data-tilt>
           <img class="mt-host__photo" src="/images/portrait.jpg" alt={site.name} width="84" height="84" loading="lazy" />
@@ -170,11 +171,11 @@ const { href: rsvpHref, attrs: rsvpAttrs } = bookingFor('/#contact');
     <div class="svcp-faq cs-qa" data-stagger>
       <div class="cs-qa__item reveal">
         <button class="cs-qa__head" id="mtfaq-q-1" type="button" aria-expanded="false" aria-controls="mtfaq-a-1">
-          <span class="cs-qa__qtext">Is it really free?</span>
+          <span class="cs-qa__qtext">What does it cost?</span>
           <svg class="cs-qa__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
         </button>
         <div class="cs-qa__panel" id="mtfaq-a-1" role="region" aria-labelledby="mtfaq-q-1">
-          <div class="cs-qa__panel-inner"><p>Yes. The meetup costs nothing to attend. We run it to meet local owners and show what these tools can actually do. If you later want a one-to-one look at your own business, that&rsquo;s our paid work, and it&rsquo;s completely optional.</p></div>
+          <div class="cs-qa__panel-inner"><p>&euro;5 a ticket, booked on Eventbrite, which adds its own booking fee at checkout. We run it to meet local owners and show what these tools can actually do. If you later want a one-to-one look at your own business, that&rsquo;s our paid work, and it&rsquo;s completely optional.</p></div>
         </div>
       </div>
 
@@ -224,7 +225,7 @@ const { href: rsvpHref, attrs: rsvpAttrs } = bookingFor('/#contact');
           <svg class="cs-qa__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
         </button>
         <div class="cs-qa__panel" id="mtfaq-a-6" role="region" aria-labelledby="mtfaq-q-6">
-          <div class="cs-qa__panel-inner"><p>Once a month in {site.location}, same simple format each time. Reserve a seat and we&rsquo;ll tell you the date and venue for the next one first.</p></div>
+          <div class="cs-qa__panel-inner"><p>Once a month in {site.location}, same simple format each time. The next one is on Saturday 12 December.</p></div>
         </div>
       </div>
     </div>
@@ -234,11 +235,11 @@ const { href: rsvpHref, attrs: rsvpAttrs } = bookingFor('/#contact');
   <section class="tile tile--dark cta center" id="meetup-book" data-spotlight>
     <div class="inner center reveal">
       <h2 class="cta__h2" data-reveal-words>Save your seat at the next <span class="accent">local AI</span> meetup.</h2>
-      <p class="cta__sub">Free to attend, limited seats, and no sales pitch. Reserve now and we&rsquo;ll send you the date and venue the moment they&rsquo;re set.</p>
+      <p class="cta__sub">&euro;5 a ticket, limited seats, and no sales pitch. The next one is Saturday 12 December at the Maldron South Mall.</p>
       <div class="mt-cta">
         <a class="pill pill--primary" data-rsvp data-magnetic href={rsvpHref} {...rsvpAttrs}>Reserve your seat</a>
       </div>
-      <p class="cta__reassure">Free &middot; Limited seats &middot; Monthly in {site.location}</p>
+      <p class="cta__reassure">&euro;5 a ticket &middot; Limited seats &middot; Monthly in {site.location}</p>
       <p class="mt-close">Would rather a one-to-one look at your business first? See the <a class="textlink textlink--dark" href="/ai-services/">AI Assessment</a>, read up on <a class="textlink textlink--dark" href="/work/">the work behind these nights</a>, or take the same tools for a spin in the <a class="textlink textlink--dark" href="/playground/">playground</a>.</p>
     </div>
   </section>

@@ -4011,7 +4011,6 @@
   .mt-row__k { display: inline-flex; align-items: center; gap: 11px; font-size: 15px; font-weight: 400; letter-spacing: -0.1px; color: var(--color-ink-48); }
   .mt-row__k svg { width: 18px; height: 18px; color: var(--color-primary); flex-shrink: 0; }
   .mt-row__v { font-size: 16px; font-weight: 600; letter-spacing: -0.2px; color: var(--color-ink); text-align: right; }
-  .mt-tbc { color: var(--color-primary); }
 
   /* your hosts — 2 cards */
   .mt-hosts { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 46px; text-align: left; }
