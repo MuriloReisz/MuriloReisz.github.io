@@ -86,7 +86,7 @@ export const site = {
   // about it. Even then nothing is loaded until a visitor presses Accept.
   //
   // tools/csp.mjs reads the line below as text, so keep the id on that line.
-  analyticsId: '',
+  analyticsId: 'G-2DM95QCLQG',
 
   /** Last review date for the privacy copy — used by /privacy and the
       short version in the legal modal, so the two cannot drift apart. */
