@@ -128,9 +128,18 @@ if (analyticsOn) {
   } catch {}
   // The one gate on a normal page load: the stored answer has to be the yes.
   if (stored === CONSENT_YES) start();
-  // No yes on record, so no Google cookie should be here either. This covers
-  // a Decline made in another tab.
+  // No yes on record, so no Google cookie should be here either.
   else clearCookies();
+
+  // A Decline in another tab has to stop this one too, without waiting for
+  // its next page load. The browser tells every other tab when storage changes.
+  addEventListener('storage', () => {
+    let now: string | null = null;
+    try {
+      now = localStorage.getItem('consent');
+    } catch {}
+    if (allowed && now !== CONSENT_YES) stop();
+  });
 
   /* Three things worth counting beyond page views. Each fires only while the
      visitor's answer is yes, and none carries anything the visitor typed. */
