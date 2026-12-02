@@ -55,7 +55,7 @@ const personLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: site.name,
-  jobTitle: site.role,
+  jobTitle: site.roleShort,
   email: `mailto:${site.email}`,
   telephone: site.phone,
   address: { '@type': 'PostalAddress', addressLocality: site.location },
@@ -106,7 +106,7 @@ const cmdkProjects = projects.map((p) => ({
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={`${site.name} — ${site.role}`} />
+    <meta property="og:image:alt" content={`${site.name}, ${site.role}`} />
     {canonical && <meta property="og:url" content={canonical} />}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />

@@ -7,7 +7,12 @@
 export const site = {
   brand: 'Murilo Reis',                 // company / personal brand (updated below via logo choice)
   name: 'Murilo Reis',                  // your full name
-  role: 'Co-Founder · Data & AI Consultant', // headline role, as on the CV
+  // The headline role: job title first, then the company. The whole site tells
+  // this one story, so change it here and nowhere else.
+  role: 'AI & Automation Engineer · Co-Founder, Cork AI Consulting',
+  // The job title alone, for the spots where the full role is too long or the
+  // company is already named right beside it: the home hero and the intro.
+  roleShort: 'AI & Automation Engineer',
   location: 'Cork City, Ireland',
   tagline:
     'AI agents, automation and data pipelines that turn messy operational data and manual processes into systems people rely on every day.',
