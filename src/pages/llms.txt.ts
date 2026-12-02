@@ -17,11 +17,10 @@ import { projects } from '../data/projects';
  * project adds its line here.
  */
 
-// The same wording the portfolio page uses for its "Illustrative" badge. It
-// travels with the line, so an assistant cannot quote a made-up scenario as a
-// delivered result.
-const ILLUSTRATIVE =
-  'Illustrative: an anonymised, representative scenario rather than a named client engagement.';
+// What the portfolio page's "Illustrative" badge stands for, in that page's
+// own words. It travels with the line, so an assistant cannot quote a made-up
+// scenario as a delivered result.
+const ILLUSTRATIVE = 'Illustrative: an anonymised, representative scenario.';
 
 const link = (label: string, href: string, desc?: string) =>
   `- [${label}](${href})${desc ? `: ${desc}` : ''}`;
