@@ -3,19 +3,26 @@
 // modal and admit on screen that it was placeholder text.
 //
 // Everything below is written from what the site actually does, verified in the
-// source: FormSubmit is the only endpoint any form posts to, Google Fonts is the
-// only third party contacted on a normal page load, three keys are written to
+// source: FormSubmit is the only endpoint any form posts to, no third party is
+// contacted on a normal page load (the fonts are served from this site), five keys are written to
 // localStorage, and no analytics is installed at all. If any of that changes,
 // this page has to change with it.
+//
+// One such change is built in. Setting `analyticsId` in data/site.ts turns on
+// Google Analytics behind the consent notice, and the passages below that
+// would then be wrong swap to a second wording: the short version, the two
+// paragraphs around the list of stored values, the Analytics section and the
+// third-party table. While the id is '' the page reads exactly as it did
+// before that switch existed. The original paragraphs keep their old
+// indentation inside the conditionals for that reason: it leaves the built
+// page byte for byte what it was.
 import Layout from '../layouts/Layout.astro';
-import { site } from '../data/site';
-
-
+import { analyticsOn, analyticsSessionCookie, privacyDate, site } from '../data/site';
 ---
 
 <Layout
-  title="Privacy & cookies"
-  description="What happens to your information when you use this site or get in touch — in plain language."
+  title="Privacy & cookies | Murilo Reis"
+  description="What happens to your information when you use this site or send me a message: what I collect, who else sees it and what is stored in your browser."
 >
   <section class="tile tile--white" id="privacy-top">
     <div class="inner" data-stagger>
@@ -23,14 +30,23 @@ import { site } from '../data/site';
       <h1 class="metrics__h2 reveal" style="text-align:left;margin-left:0">
         What happens to your information.
       </h1>
+      {analyticsOn ? (
+        <p class="hero__sub reveal" style="margin-left:0;text-align:left">
+          Short version: I collect nothing unless you send me a message or press Accept on the
+          cookie notice. If you accept, Google Analytics counts your visit. There is no advertising.
+          The longer version is below, including the third parties involved and exactly what is
+          stored in your browser.
+        </p>
+      ) : (
       <p class="hero__sub reveal" style="margin-left:0;text-align:left">
         Short version: I collect nothing unless you send me a message, there is no advertising and
         no cross-site tracking, and there is no analytics on this site at all. The longer version
         is below, including the two third parties involved and exactly what is stored in your
         browser.
       </p>
+      )}
       <p class="cse-meta reveal" style="padding-top:18px">
-        <span class="cse-meta__item">Last updated {site.privacyUpdated}</span>
+        <span class="cse-meta__item">Last updated {privacyDate}</span>
         <span class="cse-meta__sep" aria-hidden="true">·</span>
         <span class="cse-meta__item">Controller: {site.name}, {site.location}</span>
       </p>
@@ -72,10 +88,19 @@ import { site } from '../data/site';
 
       <div class="cs-section cse-section">
         <h2 class="cs-h">What is stored in your browser</h2>
+        {analyticsOn ? (
+          <p class="cs-p">
+            There are no advertising cookies. The only cookies come from Google Analytics, and only
+            if you press Accept. They are named under Analytics below. Up to five values are also
+            written to your browser’s local storage, all of them so the site behaves the way you
+            left it:
+          </p>
+        ) : (
         <p class="cs-p">
           No advertising or tracking cookies. Three values are written to your browser’s local
           storage, all of them so the site behaves the way you left it:
         </p>
+        )}
         <ul class="cse-results" data-stagger>
           <li class="cse-result">
             <svg class="cse-result__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
@@ -98,20 +123,59 @@ import { site } from '../data/site';
             <span class="cse-result__t"><strong>itm:seen</strong> — that you have already watched the animated intro on the home page, so you are not made to sit through it again.</span>
           </li>
         </ul>
+        {analyticsOn ? (
+          <p class="cs-p">
+            None of these five values leaves your device, none identifies you, and none is readable
+            by another site. Clearing your browser storage removes all of them.
+          </p>
+        ) : (
         <p class="cs-p">
           None of these leaves your device, none identifies you, and none is readable by another
           site. Clearing your browser storage removes all of them.
         </p>
+        )}
       </div>
 
       <div class="cs-section cse-section">
         <h2 class="cs-h">Analytics</h2>
+        {analyticsOn ? (
+          <Fragment>
+            <p class="cs-p">
+              I use Google Analytics 4 to see how many people visit, which pages they read and
+              where they came from. It stays off unless you press Accept on the notice at the
+              bottom of the screen. Until you do, and if you press Decline, nothing is sent to
+              Google Analytics and it sets no cookies.
+            </p>
+            <p class="cs-p">
+              If you accept, it sets two cookies. <strong>_ga</strong> tells one visitor from
+              another. <strong>{analyticsSessionCookie}</strong> keeps track of your current
+              visit. Both expire within 13 months of your last visit.
+            </p>
+            <p class="cs-p">
+              Google then receives the address and title of each page you open, the page you came
+              from and how long you stay. It also gets your browser, device, screen size and
+              language, and a rough location that it works out from your IP address. With Google’s
+              standard settings it records how far you scroll, clicks on links that leave the site,
+              file downloads and when a form is started or sent. I ask it to count three things by
+              name: a click on a link to book a call, a contact form being sent and a CV download.
+              Nothing you type into a form goes to Google Analytics.
+            </p>
+            <p class="cs-p">
+              I have switched off its advertising features: Google signals, ad personalisation and
+              advertising cookies. The lawful basis is your consent. To change your mind, open
+              “Cookie settings” in the footer and press Decline. Analytics stops and its cookies
+              are deleted. Google explains what it does with this data in
+              <a class="textlink" href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">How Google uses information from sites or apps that use our services</a>.
+            </p>
+          </Fragment>
+        ) : (
         <p class="cs-p">
           <strong>There is none.</strong> No Google Analytics, no Plausible, no Fathom, no
           heat-mapping, no pixels. I do not know which pages you read. The consent notice exists
           because I may add privacy-friendly, cookie-free analytics later; if I do, it will be
           named here before it runs, and it will stay off unless you accept.
         </p>
+        )}
       </div>
 
       <div class="cs-section cse-section">
@@ -128,11 +192,6 @@ import { site } from '../data/site';
               </thead>
               <tbody>
                 <tr>
-                  <td>Google Fonts</td>
-                  <td>Every page load</td>
-                  <td>Your IP address and browser, because the Inter typeface is requested from Google’s servers</td>
-                </tr>
-                <tr>
                   <td>FormSubmit</td>
                   <td>Only when you submit a form</td>
                   <td>Everything you typed into that form</td>
@@ -141,16 +200,30 @@ import { site } from '../data/site';
                   <td>GitHub Pages</td>
                   <td>Every page load</td>
                   <td>Standard server-log data, including your IP, as the host of this site</td>
-                </tr>
+                </tr>{analyticsOn && (
+                  <tr>
+                    <td>Google Analytics</td>
+                    <td>Only if you press Accept</td>
+                    <td>The pages you open, your browser and device, and a rough location (see Analytics above)</td>
+                  </tr>
+                )}
               </tbody>
             </table>
           </div>
         </div>
+        {analyticsOn ? (
+          <p class="cs-p">
+            Links out to GitHub, LinkedIn or a booking page only share anything once you click them.
+            All three third parties above may process data outside the EU/EEA under the relevant
+            transfer safeguards.
+          </p>
+        ) : (
         <p class="cs-p">
           Links out to GitHub, LinkedIn or a booking page only share anything once you click them.
-          All three third parties above may process data outside the EU/EEA under the relevant
+          Both third parties above may process data outside the EU/EEA under the relevant
           transfer safeguards.
         </p>
+        )}
       </div>
 
       <div class="cs-section cse-section">

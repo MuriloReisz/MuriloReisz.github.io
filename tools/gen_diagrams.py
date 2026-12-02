@@ -24,11 +24,10 @@ W, H = 1600, 1000
 # `gate` marks the node that can stop the flow (the guardrail), drawn emphasised.
 DIAGRAMS = {
     'ai-opportunity-assessment': (
-        'Assessment Engine', '#0f8a6c', 'Discovery call → ROI-backed report',
-        [('Call transcript', 'Discovery session'), ('Fact extraction', 'Every fact cited'),
-         ('Opportunity sizing', 'Hours × conservative cost'), ('Honesty gate', 'No source, no claim'),
-         ('Branded report', 'Human-reviewed')],
-        3, ['Claude API', 'Python', 'Structured outputs', 'PDF / HTML'],
+        'Assessment Engine', '#0f8a6c', 'Discovery call → priced report',
+        [('Call transcript', 'From Notion'), ('3 directories', 'Every pain searched'),
+         ('Vendor prices', 'ROI from their own rate'), ('Nine slides', 'A draft, sent by hand')],
+        2, ['Claude Code', 'Python', 'Playwright', 'Swift', 'Notion API'],
     ),
     'customer-approval-agent': (
         'Approval Pipeline', '#2f6fdd', 'Programme eligibility, decided automatically',
@@ -96,7 +95,7 @@ HERO = {
     'blarneykey': ('€0', 'and fully offline', 'Whisper on the Apple Neural Engine'),
 }
 SHORT = {
-    'ai-opportunity-assessment': 'Call → ROI report',
+    'ai-opportunity-assessment': 'Call → priced report',
     'customer-approval-agent': 'Rules, not reviewers',
     'instagram-dm-assistant': 'DMs answered 24/7',
 }

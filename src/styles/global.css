@@ -2,6 +2,27 @@
    Global design system — ported from reference, product-led.
    Asset paths rewritten: website_photos/ -> /images/
    ============================================================ */
+
+/* The two typefaces, served from this site so a page load contacts no other
+   server (/privacy relies on that). Latin subset, one variable file each,
+   saved from Google Fonts on 2 December 2026. Both fonts are under the SIL
+   Open Font License 1.1, which each file carries in its own metadata. */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url('/fonts/inter-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: swap;
+  src: url('/fonts/jetbrains-mono-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
   /* ============================================================
      WOOLLAM ANALYTICS — product-led design language (per DESIGN.md)
      Photography-first, edge-to-edge alternating tiles,
@@ -975,9 +996,6 @@
   .oa-price { display: flex; align-items: baseline; gap: 2px; flex-wrap: wrap; color: #fff; font-family: var(--font-display); font-weight: 600; letter-spacing: -1.5px; line-height: 1; font-variant-numeric: tabular-nums; }
   .oa-price__cur { font-size: 0.6em; font-weight: 500; letter-spacing: -1px; color: var(--color-primary-on-dark); align-self: flex-start; padding-top: 0.1em; }
   .oa-price__suf { font-family: var(--font-text); font-size: 0.42em; font-weight: 400; letter-spacing: -0.2px; color: #8b8f96; align-self: flex-end; padding-bottom: 0.18em; padding-left: 6px; }
-  /* The struck-through usual price beside the current offer. */
-  .oa-price__was { font-size: 0.42em; font-weight: 500; letter-spacing: -0.5px; color: #8b8f96; text-decoration: line-through; text-decoration-color: rgba(167, 139, 250, 0.7); text-decoration-thickness: 2px; align-self: center; margin-right: 10px; }
-  .oa-price__offer { margin-top: 10px; }
   .oa-price__per { font-family: var(--font-text); font-size: 15px; letter-spacing: -0.2px; color: #8b8f96; margin-top: 10px; }
 
   /* buttons */
@@ -4014,7 +4032,6 @@
   .mt-row__k { display: inline-flex; align-items: center; gap: 11px; font-size: 15px; font-weight: 400; letter-spacing: -0.1px; color: var(--color-ink-48); }
   .mt-row__k svg { width: 18px; height: 18px; color: var(--color-primary); flex-shrink: 0; }
   .mt-row__v { font-size: 16px; font-weight: 600; letter-spacing: -0.2px; color: var(--color-ink); text-align: right; }
-  .mt-tbc { color: var(--color-primary); }
 
   /* your hosts — 2 cards */
   .mt-hosts { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 46px; text-align: left; }

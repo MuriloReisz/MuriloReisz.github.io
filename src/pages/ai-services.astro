@@ -10,7 +10,10 @@ const { href: bookHref, attrs: bookAttrs } = bookingFor('#ai-services-book');
 const { href: bookNowHref, attrs: bookNowAttrs } = bookingFor('#contactFormAI');
 ---
 
-<Layout title="AI services">
+<Layout
+  title="AI services, freelance or contract | Murilo Reis"
+  description="I find the hours your team loses each week to work AI can already do, then build the automation. Find 5+ hours a week or your money back."
+>
 
   <!-- ===================== Pricing ladder — assessment hero + two step cards ===================== -->
   <section class="tile tile--black center" id="ai-services-plans-v2" data-spotlight>
@@ -27,17 +30,16 @@ const { href: bookNowHref, attrs: bookNowAttrs } = bookingFor('#contactFormAI');
       <!-- STEP 1 — assessment hero -->
       <div class="oa-hero reveal" style="transition-delay:0.5s">
         <div class="oa-hero__main">
-          <h2 class="oa-hero__title">AI Opportunity Assessment</h2>
+          <h2 class="oa-hero__title">AI Assessment</h2>
           <p class="oa-hero__desc">Find at least 5 hours of recurring work AI can remove from your week &mdash; and get a prioritised plan showing exactly what to do next.</p>
-          <div class="oa-price"><s class="oa-price__was"><span class="u-sr">Usually </span>&euro;500</s><span class="oa-price__cur">&euro;</span>250<span class="oa-price__suf">one-off</span></div>
-          <p class="oa-price__offer hud-label hud-label--dark">Current offer &middot; usually &euro;500</p>
+          <div class="oa-price"><span class="oa-price__cur">&euro;</span>250<span class="oa-price__suf">one-off</span></div>
           <a class="oa-cta oa-cta--primary" data-magnetic data-magnetic-strength="8" href={bookHref} {...bookAttrs}>Book your assessment</a>
           <a class="oa-samplelink" href="#ai-services-report">View a sample report <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></a>
         </div>
         <div class="oa-hero__side">
           <div class="oa-side__head">What you get</div>
           <ul class="oa-checks">
-            <li class="oa-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M8.5 12.5l2.5 2.5 4.5-5"></path></svg><span>45-minute workflow audit</span></li>
+            <li class="oa-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M8.5 12.5l2.5 2.5 4.5-5"></path></svg><span>60-minute workflow audit</span></li>
             <li class="oa-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M8.5 12.5l2.5 2.5 4.5-5"></path></svg><span>3&ndash;7 tools and automations matched to your work</span></li>
             <li class="oa-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M8.5 12.5l2.5 2.5 4.5-5"></path></svg><span>Cost, setup effort and hours saved for each</span></li>
             <li class="oa-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M8.5 12.5l2.5 2.5 4.5-5"></path></svg><span>Personalised 4-day action plan</span></li>
@@ -48,11 +50,10 @@ const { href: bookNowHref, attrs: bookNowAttrs } = bookingFor('#contactFormAI');
           <button class="oa-learn" type="button" aria-expanded="false" aria-controls="oa-more-assess"><span>Learn more</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
           <div class="oa-more" id="oa-more-assess"><div class="oa-more__clip"><div class="oa-more__pad">
             <p class="oa-more__best"><strong>Best for:</strong> a busy owner or team lead who knows they should be using AI, but has no time to test 40 tools to find the three that matter.</p>
-            <p class="oa-more__payoff">Reclaim 5&ndash;10 hours a week, and most clients earn it back in the first week.</p>
             <div>
               <div class="oa-sublabel">Includes</div>
               <ul class="oa-more__list">
-                <li class="oa-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M8.5 12.5l2.5 2.5 4.5-5"></path></svg><span>A 45-minute discovery call where I pull out exactly where your week goes</span></li>
+                <li class="oa-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M8.5 12.5l2.5 2.5 4.5-5"></path></svg><span>A 60-minute call where I pull out exactly where your week goes</span></li>
                 <li class="oa-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M8.5 12.5l2.5 2.5 4.5-5"></path></svg><span>Three to seven off-the-shelf AI tools matched to your specific bottlenecks</span></li>
                 <li class="oa-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M8.5 12.5l2.5 2.5 4.5-5"></path></svg><span>For each tool: what it fixes, the monthly cost, setup time, and hours saved</span></li>
                 <li class="oa-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M8.5 12.5l2.5 2.5 4.5-5"></path></svg><span>A short written report with a 4-day quick-start plan and the ROI in <em>your</em> numbers</span></li>
@@ -129,7 +130,7 @@ const { href: bookNowHref, attrs: bookNowAttrs } = bookingFor('#contactFormAI');
               <a class="oa-morelink" href="#ai-services-concierge">See more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></a>
             </div>
             <div class="oa-step__side">
-              <div class="oa-price"><span class="oa-price__cur">&euro;</span>999<span class="oa-price__suf">/ month</span></div>
+              <div class="oa-price"><span class="oa-price__cur">&euro;</span>1,100<span class="oa-price__suf">/ month</span></div>
               <div class="oa-price__per">Month-to-month &middot; capped availability</div>
               <a class="oa-cta oa-cta--ghost" data-magnetic href={bookHref} {...bookAttrs}>Check availability <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></a>
             </div>
@@ -398,7 +399,7 @@ const { href: bookNowHref, attrs: bookNowAttrs } = bookingFor('#contactFormAI');
 
       <div class="tl__group sreveal">
         <div class="tl__group-inner">
-          <h3 class="tl__group-t"><span class="tl__gnum">1</span>The AI Tools Assessment</h3>
+          <h3 class="tl__group-t"><span class="tl__gnum">1</span>The AI Assessment</h3>
           <p class="tl__group-d">The €250 front door. Everything here is covered by the 5-hour guarantee.</p>
         </div>
       </div>
@@ -408,8 +409,8 @@ const { href: bookNowHref, attrs: bookNowAttrs } = bookingFor('#contactFormAI');
         <div class="tl__aside"><span class="tl__num">a</span></div>
         <div class="tl__content">
           <h3 class="tl__title">Discovery call</h3>
-          <p class="tl__body">You pick a slot and pay the €250. That’s the only commitment. If the assessment doesn’t find you at least five hours a week, you get it all back, so the worst case is a free 45-minute conversation about your business.</p>
-          <p class="tl__body">We spend 45 minutes on where your week actually goes. I ask, you talk, and I don’t pitch anything. The point is to surface the tasks that eat your time and the ones you’d happily never do again.</p>
+          <p class="tl__body">You pick a slot and pay the €250. That’s the only commitment. If the assessment doesn’t find you at least five hours a week, you get it all back, so the worst case is a free 60-minute conversation about your business.</p>
+          <p class="tl__body">We spend 60 minutes on where your week actually goes. I ask, you talk, and I don’t pitch anything. The point is to surface the tasks that eat your time and the ones you’d happily never do again.</p>
           <div class="tl__links"><a href={bookHref} {...bookAttrs}>Book the discovery call</a></div>
           <div class="tl__visual tl__agenda">
             <div class="tl__vhead">What I’ll ask</div>
@@ -444,7 +445,7 @@ const { href: bookNowHref, attrs: bookNowAttrs } = bookingFor('#contactFormAI');
           </div>
           <div class="cs-gallery" data-carousel>
             <div class="cs-gallery__track carousel__track">
-              <figure class="cs-gallery__slide"><div class="cs-gallery__media"><img src="/images/ai-report-01.svg" width="1400" height="800" loading="lazy" decoding="async" alt="AI Tools Assessment report cover" /></div><figcaption class="cs-gallery__cap"><p class="tl__gcap">AI Tools Assessment — cover</p></figcaption></figure>
+              <figure class="cs-gallery__slide"><div class="cs-gallery__media"><img src="/images/ai-report-01.svg" width="1400" height="800" loading="lazy" decoding="async" alt="AI Assessment report cover" /></div><figcaption class="cs-gallery__cap"><p class="tl__gcap">AI Assessment — cover</p></figcaption></figure>
               <figure class="cs-gallery__slide"><div class="cs-gallery__media"><img src="/images/ai-report-02.svg" width="1400" height="800" loading="lazy" decoding="async" alt="Financial impact page" /></div><figcaption class="cs-gallery__cap"><p class="tl__gcap">Financial impact — the ROI in your numbers</p></figcaption></figure>
               <figure class="cs-gallery__slide"><div class="cs-gallery__media"><img src="/images/ai-report-03.svg" width="1400" height="800" loading="lazy" decoding="async" alt="Executive summary page" /></div><figcaption class="cs-gallery__cap"><p class="tl__gcap">Executive summary</p></figcaption></figure>
               <figure class="cs-gallery__slide"><div class="cs-gallery__media"><img src="/images/ai-report-04.svg" width="1400" height="800" loading="lazy" decoding="async" alt="Impact-effort matrix" /></div><figcaption class="cs-gallery__cap"><p class="tl__gcap">Impact vs effort matrix</p></figcaption></figure>
@@ -475,7 +476,7 @@ const { href: bookNowHref, attrs: bookNowAttrs } = bookingFor('#contactFormAI');
         <div class="tl__content">
           <h3 class="tl__title">I build it for you</h3>
           <p class="tl__body">Want it done rather than done-yourself? I build the automations, knowledge systems and custom workflows on your real work, test them, and train your team to run them. Your €250 comes off the price.</p>
-          <p class="tl__body">The frameworks above are the shape most builds take. The assessment tells you which one fits, and most clients start with just one.</p>
+          <p class="tl__body">The frameworks above are the shape most builds take. The assessment tells you which one fits.</p>
           <div class="tl__links"><a href={bookHref} {...bookAttrs}>Discuss a build</a></div>
         </div>
       </div>
@@ -483,7 +484,7 @@ const { href: bookNowHref, attrs: bookNowAttrs } = bookingFor('#contactFormAI');
       <div class="tl__group sreveal" id="ai-services-concierge">
         <div class="tl__group-inner">
           <h3 class="tl__group-t"><span class="tl__gnum">3</span>AI Concierge <span class="tl__group-opt">(optional)</span></h3>
-          <p class="tl__group-d">Senior help on tap, €999 a month. Two working calls, capped roster.</p>
+          <p class="tl__group-d">Senior help on tap, €1,100 a month. Two working calls, capped roster.</p>
         </div>
       </div>
 
@@ -540,11 +541,11 @@ const { href: bookNowHref, attrs: bookNowAttrs } = bookingFor('#contactFormAI');
       </div>
       <div class="cs-qa__item reveal">
         <button class="cs-qa__head" id="aifaq-q-4" type="button" aria-expanded="false" aria-controls="aifaq-a-4"><span class="cs-qa__qtext">Do you set the tools up, or just recommend them?</span><svg class="cs-qa__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
-        <div class="cs-qa__panel" id="aifaq-a-4" role="region" aria-labelledby="aifaq-q-4"><div class="cs-qa__panel-inner"><p>The €250 assessment recommends and shows you how, with a 4-day plan you can follow yourself. If you’d rather have it done, that’s <strong>implementation</strong>, and your assessment fee comes off the price. Plenty of clients do the quick wins themselves and hire me for the bigger builds.</p></div></div>
+        <div class="cs-qa__panel" id="aifaq-a-4" role="region" aria-labelledby="aifaq-q-4"><div class="cs-qa__panel-inner"><p>The €250 assessment recommends and shows you how, with a 4-day plan you can follow yourself. If you’d rather have it done, that’s <strong>implementation</strong>, and your assessment fee comes off the price.</p></div></div>
       </div>
       <div class="cs-qa__item reveal">
         <button class="cs-qa__head" id="aifaq-q-5" type="button" aria-expanded="false" aria-controls="aifaq-a-5"><span class="cs-qa__qtext">How soon will we see results?</span><svg class="cs-qa__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
-        <div class="cs-qa__panel" id="aifaq-a-5" role="region" aria-labelledby="aifaq-q-5"><div class="cs-qa__panel-inner"><p>Fast. The report ends with a 4-day quick start, one small action a day, so most clients have something working within the first week or two. The bigger automations take longer, but the early wins usually pay for the assessment on their own.</p></div></div>
+        <div class="cs-qa__panel" id="aifaq-a-5" role="region" aria-labelledby="aifaq-q-5"><div class="cs-qa__panel-inner"><p>The report ends with a 4-day quick start, one small action a day. The bigger automations take longer.</p></div></div>
       </div>
       <div class="cs-qa__item reveal">
         <button class="cs-qa__head" id="aifaq-q-6" type="button" aria-expanded="false" aria-controls="aifaq-a-6"><span class="cs-qa__qtext">Why you, and not a cheaper AI course or agency?</span><svg class="cs-qa__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
@@ -552,7 +553,7 @@ const { href: bookNowHref, attrs: bookNowAttrs } = bookingFor('#contactFormAI');
       </div>
       <div class="cs-qa__item reveal">
         <button class="cs-qa__head" id="aifaq-q-7" type="button" aria-expanded="false" aria-controls="aifaq-a-7"><span class="cs-qa__qtext">Is the AI Concierge a contract? Can I cancel?</span><svg class="cs-qa__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
-        <div class="cs-qa__panel" id="aifaq-a-7" role="region" aria-labelledby="aifaq-q-7"><div class="cs-qa__panel-inner"><p>No lock-in. The concierge is <strong>€999 a month, month-to-month</strong> &mdash; cancel any time. The only limit is spots: it runs on a capped roster so everyone gets senior attention, so a place isn’t always open.</p></div></div>
+        <div class="cs-qa__panel" id="aifaq-a-7" role="region" aria-labelledby="aifaq-q-7"><div class="cs-qa__panel-inner"><p>No lock-in. The concierge is <strong>€1,100 a month, month-to-month</strong> &mdash; cancel any time. The only limit is spots: it runs on a capped roster so everyone gets senior attention, so a place isn’t always open.</p></div></div>
       </div>
     </div>
   </section>
@@ -578,9 +579,9 @@ const { href: bookNowHref, attrs: bookNowAttrs } = bookingFor('#contactFormAI');
         <input class="cta__field" type="text" name="role" placeholder="Your business (what you do, roughly how many people)" aria-label="Your business" autocomplete="organization" />
         <select class="cta__field" name="budget" aria-label="Which fits best (optional)">
           <option value="">Which fits best? (optional)</option>
-          <option value="AI Tools Assessment (€250)">AI Tools Assessment (€250)</option>
+          <option value="AI Assessment (€250)">AI Assessment (€250)</option>
           <option value="Implementation (from €1,500)">Implementation (from €1,500)</option>
-          <option value="AI Concierge (€999/mo)">AI Concierge (€999/mo)</option>
+          <option value="AI Concierge (€1,100/mo)">AI Concierge (€1,100/mo)</option>
           <option value="Not sure yet">Not sure yet</option>
         </select>
         <select class="cta__field" name="timeline" aria-label="Timeline (optional)">

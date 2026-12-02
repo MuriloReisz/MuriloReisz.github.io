@@ -18,7 +18,9 @@ import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import Chrome from '../components/Chrome.astro';
 import { site } from '../data/site';
-import { projects } from '../data/projects';
+import { projects, type Project } from '../data/projects';
+import { skills } from '../data/extras';
+import { education, languageNames } from '../data/experience';
 
 interface Props {
   title?: string;
@@ -30,6 +32,10 @@ interface Props {
   /** Keep the page out of search results while its content is provisional.
       Still crawlable for links (follow), still reachable by URL. */
   noindex?: boolean;
+  /** Structured data: this page is a profile of Murilo himself (home, CV). */
+  profile?: boolean;
+  /** Structured data: this page is the case study of this project. */
+  project?: Project;
 }
 
 const {
@@ -38,6 +44,8 @@ const {
   ogImage = '/images/og-card.jpg',
   wide = false,
   noindex = false,
+  profile = false,
+  project,
 } = Astro.props;
 
 // Astro.site comes from astro.config.mjs. Fall back gracefully so a missing/placeholder
@@ -50,18 +58,108 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
 const shareImage = ogImage.endsWith('.svg') ? '/images/og-card.jpg' : ogImage;
 const ogImageAbs = Astro.site ? new URL(shareImage, Astro.site).href : shareImage;
 
-// Person schema helps search engines connect the site to the real profiles.
-const personLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: site.name,
-  jobTitle: site.role,
-  email: `mailto:${site.email}`,
-  telephone: site.phone,
-  address: { '@type': 'PostalAddress', addressLocality: site.location },
-  sameAs: [site.socials.github, site.socials.linkedin],
-  description: site.tagline,
-};
+// ---------------------------------------------------------------------------
+// Structured data (JSON-LD), built from the data files.
+//
+// One @graph per page rather than one script per thing, so every "@id"
+// reference below resolves inside the same block. The Person and the WebSite
+// go on every page; a page adds its own node on top: a ProfilePage for the
+// home page and the CV, a breadcrumb and a CreativeWork for a case study.
+//
+// No phone number in here on purpose. It is on the page for a person to read,
+// not in a block written for machines to harvest.
+// ---------------------------------------------------------------------------
+const abs = (path: string) => new URL(path, Astro.site ?? Astro.url).href;
+const pageUrl = canonical ?? Astro.url.href;
+const personId = abs('/#murilo');
+const websiteId = abs('/#website');
+
+// AI and engineering first, because that is the positioning. Every entry is a
+// skill already listed on the home page, so nothing is claimed only here.
+const skillOrder = ['AI & ML', 'Engineering', 'Analytics', 'Delivery'] as const;
+const knowsAbout = skillOrder.flatMap((group) =>
+  skills.filter((s) => s.group === group).map((s) => s.name)
+);
+
+const graph: Record<string, unknown>[] = [
+  {
+    '@type': 'Person',
+    '@id': personId,
+    name: site.name,
+    url: abs('/'),
+    image: abs(site.portrait),
+    jobTitle: site.roleShort,
+    description: site.summary,
+    email: `mailto:${site.email}`,
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: site.locality,
+      addressCountry: site.countryCode,
+    },
+    worksFor: {
+      '@type': 'Organization',
+      '@id': site.company.schemaId,
+      name: site.company.name,
+      url: site.company.url,
+    },
+    alumniOf: {
+      '@type': 'CollegeOrUniversity',
+      name: education.school,
+      alternateName: education.schoolFullName,
+    },
+    knowsLanguage: languageNames.map((name) => ({ '@type': 'Language', name })),
+    knowsAbout,
+    sameAs: [site.socials.github, site.socials.linkedin],
+  },
+  {
+    '@type': 'WebSite',
+    '@id': websiteId,
+    url: abs('/'),
+    name: site.brand,
+    inLanguage: 'en',
+    publisher: { '@id': personId },
+  },
+];
+
+if (profile) {
+  graph.push({
+    '@type': 'ProfilePage',
+    '@id': `${pageUrl}#profilepage`,
+    url: pageUrl,
+    name: title,
+    isPartOf: { '@id': websiteId },
+    mainEntity: { '@id': personId },
+  });
+}
+
+if (project) {
+  graph.push(
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${pageUrl}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: abs('/') },
+        { '@type': 'ListItem', position: 2, name: 'Work', item: abs('/work/') },
+        { '@type': 'ListItem', position: 3, name: project.title, item: pageUrl },
+      ],
+    },
+    {
+      '@type': 'CreativeWork',
+      '@id': `${pageUrl}#casestudy`,
+      url: pageUrl,
+      headline: project.title,
+      name: project.title,
+      description: project.summary,
+      // The cover as it is, SVG included: unlike a social card, a search
+      // engine reads SVG, and this is the picture of the work itself.
+      image: abs(project.cover),
+      author: { '@id': personId },
+      isPartOf: { '@id': websiteId },
+    }
+  );
+}
+
+const jsonLd = { '@context': 'https://schema.org', '@graph': graph };
 
 // The ⌘K palette's case-study entries, projected here at build time. Keeping
 // this out of src/scripts/site.ts is what stops the whole projects dataset —
@@ -106,7 +204,7 @@ const cmdkProjects = projects.map((p) => ({
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={`${site.name} — ${site.role}`} />
+    <meta property="og:image:alt" content={`${site.name}, ${site.role}`} />
     {canonical && <meta property="og:url" content={canonical} />}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
@@ -117,12 +215,8 @@ const cmdkProjects = projects.map((p) => ({
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap"
-      rel="stylesheet"
-    />
+    <!-- The body font, from this site (see the @font-face rules in global.css). -->
+    <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
     <!--
       Tab icon. The PNG alone was not enough: plenty of browser surfaces ask
       for /favicon.ico at the site root by convention instead of reading these
@@ -135,7 +229,7 @@ const cmdkProjects = projects.map((p) => ({
     <link rel="icon" type="image/png" sizes="64x64" href="/images/favicon.png" />
     <!-- iOS ignores SVG here, so this one is a raster -->
     <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png" />
-    <script type="application/ld+json" is:inline set:html={JSON.stringify(personLd).replace(/</g, '\\u003c')} />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />
   </head>
   <body data-measure={wide ? 'wide' : undefined}>
     <a class="skip-link" href="#main">Skip to content</a>

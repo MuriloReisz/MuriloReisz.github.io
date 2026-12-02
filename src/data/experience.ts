@@ -29,7 +29,7 @@ export const experience: Role[] = [
       'AI, data and automation for small and mid-sized Irish businesses, co-founded with Douglas Woollam. Every engagement is scoped around a <strong>measurable outcome</strong> — hours returned or cost avoided — and run end to end: discovery, build, validation, handover.',
     tools: 'Claude Code · Codex CLI · Claude API · MCP · Python · SQL · JavaScript/Node · Swift · Playwright · n8n · Tableau · Power BI · GCP · Vercel · Notion',
     points: [
-      'Built the delivery engine for the <strong>AI Opportunity Assessment</strong>: an agent that turns a discovery-call transcript into a client-branded, ROI-backed report, with an honesty gate that blocks any claim the client didn’t support. Delivered to the first client before launch.',
+      'Built the delivery engine for the <strong>AI Assessment</strong>: a Claude Code skill and a Python engine that turn a discovery-call transcript into a nine-slide report, with every tool priced from the vendor’s own page and ROI from the client’s own hourly rate.',
       'Built a <strong>guardrailed Instagram DM assistant</strong> on Meta’s Messenger Platform that answers customer enquiries 24/7 within strict rules, so it never gives a made-up answer.',
       'Designed and launched the company’s <strong>products showcase and site experience</strong>, including a live interactive demo of BlarneyKey, our free, private, offline AI dictation app for macOS — co-built and shipped with Whisper running on the Apple Neural Engine.',
       'Turned <strong>28 standalone AI workflows</strong> into a shared, version-controlled skills library, so both founders run the same automations for research, content, transcripts and client delivery from one Git repository.',
@@ -108,7 +108,16 @@ export const experience: Role[] = [
 export const education = {
   name: 'Bachelor’s — Analysis &amp; Development of Systems',
   meta: 'FIAP · São Paulo · 2022–2024',
+  /** The school on its own, for structured data (Person.alumniOf). */
+  school: 'FIAP',
+  schoolFullName: 'Faculdade de Informática e Administração Paulista',
   note: 'Final-year project <a href="/work/ocean-drones/">Ocean Drones</a>: a full-stack platform for autonomous underwater drones with real-time sensor ingestion and scikit-learn / TensorFlow models.',
 };
 
 export const languages = 'Portuguese (native) · English C2 · Spanish C1 · French B2 · Italian B2';
+
+/** The language names alone ("Portuguese", "English", …), for structured data
+    (Person.knowsLanguage). Read off the line above, so the two cannot drift. */
+export const languageNames = languages
+  .split(' · ')
+  .map((l) => l.replace(/\s+(\(.+\)|[ABC][12])$/, ''));

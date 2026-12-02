@@ -85,8 +85,15 @@ and — if you set `featured: true` — a full-bleed tile on the home page.
   very first submission before it starts forwarding.
 - **Booking** — set `calendlyUrl` in `site.ts` and every "book a call" button uses it.
 - **AI Advisor** — set `advisorUrl` in `site.ts` to point the floating button somewhere.
-- **Analytics** — none is bundled. The cookie banner is already wired to gate it; add
-  your snippet in `Layout.astro` behind the stored `consent` value.
+- **Analytics**: off by default. `analyticsId` in `site.ts` is `''`, and in that state
+  no Google code is in any built file (`grep -rl googletagmanager dist` prints nothing)
+  and the privacy wording says there is no analytics. Paste a GA4 measurement id
+  (`G-XXXXXXXXXX`) and the next build turns on three things together: the loader in
+  `src/scripts/analytics.ts`, the Google hosts in the security policy written by
+  `tools/csp.mjs`, and the second wording of the consent notice, the legal pop-up and
+  `/privacy`. Google's script is still only requested after a visitor presses Accept.
+  Set `privacyUpdatedWithAnalytics` to that day, and read the new wording once on a
+  local build before you publish it.
 
 ## Deploy
 

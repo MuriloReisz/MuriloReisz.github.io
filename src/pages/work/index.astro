@@ -25,7 +25,7 @@ const orgCount = new Set(projects.map((p) => p.org)).size;
 ---
 
 <Layout
-  title="Portfolio — AI, automation and data case studies"
+  title="Portfolio, AI and automation case studies | Murilo Reis"
   description={`${total} analytics, AI and automation case studies — dashboards, pipelines and automation, each written up end to end with the value, time and effort involved.`}
   ogImage="/images/proposal-overview.svg"
   wide
@@ -239,6 +239,13 @@ const orgCount = new Set(projects.map((p) => p.org)).size;
           Clear search
         </button>
       </div>
+
+      <!-- The one piece of live work here that is not a case study. It is built
+           and deployed from its own repository and only served under this
+           domain, so without this line nothing on the site would link to it. -->
+      <p style="padding-top:26px">
+        <a class="textlink" href="/ireland-house-prices/">See the Ireland house prices dashboard</a>
+      </p>
     </div>
   </section>
 

@@ -84,13 +84,24 @@ export function brandChipStyle(brand: ProjectBrand): string {
 export interface Project {
   slug: string;
   title: string;
+  /** The project name as it goes in the browser tab and search results, for
+      the few whose `title` runs past 60 characters once the site name is
+      added. Head only: the page itself always shows `title`. */
+  seoTitle?: string;
   eyebrow: string;
   org: string;
   period: string;
   year: number;
+  /** The day this case study last really changed, as YYYY-MM-DD. Becomes its
+      <lastmod> in the sitemap. Leave it out when unsure: no date is better
+      than a guessed one. */
+  updated?: string;
   readMinutes: number;
   tags: ToolKey[];
   summary: string;
+  /** The meta description, for the few whose `summary` runs past the 155
+      characters a search result shows. Head only: cards keep `summary`. */
+  seoDescription?: string;
   lead: string;
   brand: ProjectBrand;
   cover: string;
@@ -127,14 +138,16 @@ const GH = 'https://github.com/MuriloReisz';
 
 export const projects: Project[] = [
   // ---------------------------------------------------------------- 03
-  // Cork AI Consulting's own delivery tooling. Facts are the CV's: what it
-  // does, and that the first assessment shipped in August 2026. No client
-  // detail, and no outcome figures until a client has signed one off.
+  // Cork AI Consulting's own delivery tooling. Facts come from the engine's
+  // own SKILL.md (Cork repo, CAC_6_deliver_assessment). The old "first
+  // assessment delivered in August 2026" line was not true (Murilo, 2 Dec
+  // 2026): no delivery claim, no client detail, and no outcome figures until
+  // a client signs one off.
   {
     slug: 'ai-opportunity-assessment',
     trace: true,
-    title: 'AI Opportunity Assessment Engine',
-    eyebrow: 'CLAUDE API · AGENTS · PYTHON',
+    title: 'AI Assessment Engine',
+    eyebrow: 'CLAUDE CODE · PYTHON · PLAYWRIGHT',
     org: 'Cork AI Consulting',
     brand: { wordmark: 'Assessment Engine', accent: '#0f8a6c', accent2: '#3fb894' },
     period: '2026',
@@ -142,51 +155,50 @@ export const projects: Project[] = [
     readMinutes: 4,
     tags: ['ml', 'automation', 'python'],
     summary:
-      'An agent that turns a discovery-call transcript into a client-branded, ROI-backed report — with an honesty check that blocks any claim the call didn’t support.',
+      'An engine that turns a discovery-call transcript into a nine-slide report, with every tool priced from the vendor’s own page and ROI from the client’s own hourly rate.',
+    seoDescription:
+      'Cork AI’s assessment engine: a call transcript becomes a nine-slide report, tools priced from the vendors’ own pages, ROI from the client’s own rate.',
     lead:
-      'Cork AI Consulting sells one entry product: a paid AI Opportunity Assessment that finds where a business loses time and money and prices the fix. Writing each report by hand was slow and its quality depended on the writer. I built the engine that drafts it from the call itself, and a gate that refuses to let it overclaim.',
+      'Cork AI Consulting sells one entry product: a paid AI Assessment that finds where a business loses time and money and prices the fix. Every report has to name tools that fit one small business, at what they cost today, and that research takes hours by hand. I built the engine that does it from the call itself: Claude makes the judgement calls, and scripts do the searching, the layout and the filing.',
     cover: '/images/dash/ai-opportunity-assessment.svg',
     coverAlt:
-      'Architecture diagram: discovery-call transcript flows into extraction, opportunity sizing and an honesty gate before rendering a client-branded report.',
+      'Diagram: a discovery call becomes a priced report in three stages. Every pain is searched on three directories, tools are priced from the vendors’ own pages with ROI from the client’s hourly rate, and a nine-slide draft is sent on by hand.',
     coverWidth: 1600,
     coverHeight: 1000,
     findings: [
-      { value: 'Live', label: 'delivered to the first client before launch' },
-      { value: 'Transcript → report', label: 'one pipeline, client-branded output' },
-      { value: 'Honesty gate', label: 'unsupported claims are blocked, not softened' },
+      { value: '3', label: 'directories searched for every pain the client names' },
+      { value: '3 to 6', label: 'right-sized tools per report, each priced on the vendor’s own page' },
+      { value: '9', label: 'slides, as HTML and PDF, filed to Notion as a draft' },
     ],
     impact: {
-      value: { value: 'ROI-backed', label: 'Every opportunity priced', note: 'Each recommendation carries hours returned and cost, traced to what was said on the call.' },
-      time: { value: 'Agent-drafted', label: 'Report drafting', note: 'Drafting moved from a manual write-up to an agent run plus human review.' },
+      value: { value: 'Hours × rate', label: 'Monthly ROI estimate', note: 'Weekly hours saved × the client’s hourly rate × 4.3, minus tool costs, and always labelled an estimate.' },
+      time: { value: 'One run', label: 'Report build', note: 'Once the research and the hourly rate are in, one command fills the template, renders the PDF and files both to Notion.' },
       effort: { value: 'Co-founder build', label: 'Built in-house', note: 'Designed and built as part of setting up the consultancy’s delivery.' },
-      quality: { value: '0', count: 0, label: 'Unsupported claims shipped', note: 'A claim without a source line in the transcript fails the gate and goes back for review.' },
+      quality: { value: 'Draft only', label: 'Until a person sends it', note: 'The report lands in Cork AI’s private Notion. Sending it to the client is a separate step, done by hand.' },
     },
     beforeAfter: [],
-    stack: ['Claude API', 'Claude Code', 'Python', 'Structured outputs', 'HTML/PDF rendering', 'Git'],
+    stack: ['Claude Code', 'Python', 'Playwright', 'Swift', 'Notion API', 'HTML/PDF rendering'],
     role: 'Co-founder — design and build',
-    duration: 'Summer 2026, in production since August',
+    duration: 'Since August 2026',
     problem: [
-      'A good assessment needs two things that pull against each other: it has to be specific enough that the owner recognises their own business, and conservative enough that every number survives a sceptical accountant.',
-      'Written by hand, reports were slow and their quality depended on who wrote them. Written naively by an LLM, they read well and invent savings. Neither is acceptable for a product whose whole promise is honesty.',
+      'A good assessment has to be specific enough that the owner recognises their own business, and careful enough that every tool and price in it is still true on the day they read it.',
+      'Doing that research by hand for every pain raised on a call is slow. A language model left on its own is fast, and names tools and prices that sound right and are often out of date. Neither works for a report people pay for.',
     ],
     approach: [
-      { title: 'Extract before writing', body: 'The transcript is first turned into structured facts — processes, volumes, hours, tools, pain points — each tied to the line it came from. Nothing downstream is allowed to use a fact without that citation.' },
-      { title: 'Size opportunities conservatively', body: 'Each candidate automation is priced from the client’s own stated volumes and a deliberately conservative hourly cost, so the headline number is a floor rather than a pitch.' },
-      { title: 'An honesty gate with teeth', body: 'A separate check reads the draft against the extracted facts and blocks any claim that has no source. Failing claims are removed or sent back for a human decision — never quietly reworded.' },
-      { title: 'Client-branded, human-reviewed', body: 'The report renders in the client’s colours and logo, and a consultant reviews it before it is sent. The agent does the drafting; a person signs it.' },
+      { title: 'Pains become searches', body: 'Claude reads the whole transcript and turns each specific pain into a short search in the client’s own job language, saved one per line. No tool is picked until every search has run.' },
+      { title: 'Three directories, every query', body: 'Playwright scripts drive Capterra, Futurepedia and There’s An AI For That in a real Chrome window, one site at a time, and log every result to the client’s research file. A failed search is retried up to three times, then the run stops with an explicit error.' },
+      { title: 'Vendor prices, client’s own rate', body: 'Claude picks three to six right-sized tools and checks each price on the vendor’s own pricing page. The ROI waits for the client’s hourly rate: weekly hours saved × rate × 4.3, minus tool costs, labelled an estimate.' },
+      { title: 'A draft, sent by hand', body: 'One command fills the nine-slide template, renders the PDF and files both to Notion as a draft. A script flags any “I” or “my” in the copy, since the business speaks as “we”, and nothing reaches the client until a founder sends it.' },
     ],
     results: [
-      'First assessment delivered to a client in August 2026, ahead of the company’s September launch.',
-      'Report drafting moved from a manual write-up to an agent run plus a human review.',
-      'Every figure in a delivered report can be traced back to something the client actually said.',
+      'One command now builds the nine-slide report, as HTML and PDF, and files it to Notion as a draft for a founder to send.',
+      'Every tool in a report carries the price from the vendor’s own page, and the long list of everything considered sits beside the shortlist, so the choice can be checked.',
+      'The engine keeps its reports out of git: they go to an ignored folder, filed under a reference number with no client name in the file name.',
     ],
-    gallery: [
-      { src: '/images/gallery/ai-opportunity-assessment-1.png', alt: 'Assessment run: extract, size, gate, review — the four steps of the approach as a pipeline.', caption: 'The four steps as a pipeline: extract before writing, size conservatively, the honesty gate, client-branded and human-reviewed.', width: 1400, height: 800 },
-      { src: '/images/gallery/ai-opportunity-assessment-2.png', alt: 'Report structure wireframe: opportunities, hours returned, cost, with every figure traced to a transcript line.', caption: 'The shape of a report: opportunities, hours returned and cost, each traced to a line in the transcript.', width: 1400, height: 800 },
-    ],
+    gallery: [],
     faq: [
-      { q: 'Why not just let the model write the report?', a: 'Because it will. Fluent, specific and wrong is the worst possible output for an ROI document. Separating extraction, sizing and checking is what makes the output defensible.' },
-      { q: 'Does client data leave the engagement?', a: 'Transcripts are processed for that client’s report only and are not reused across clients.' },
+      { q: 'Why not just let the model write the report?', a: 'Because it would name tools and prices that sound right. Here Claude does the judgement (which pains matter, which tools fit, how to say it), and only after the scripts have searched every pain on all three directories. Prices come from the vendors’ own pages, and the ROI from a fixed formula and the client’s own rate.' },
+      { q: 'Where does the client’s data go?', a: 'The transcript comes from Cork AI’s private Notion and is read by Claude in a Claude Code session. The research file and the finished report stay in a folder git ignores, so the engine never puts client detail in the code repository.' },
     ],
     links: [
       { label: 'Cork AI Consulting ↗', href: 'https://corkaiconsulting.ie', external: true },
@@ -212,6 +224,8 @@ export const projects: Project[] = [
     tags: ['automation', 'python', 'sql', 'tableau', 'ml'],
     summary:
       'An automated pipeline that approves or rejects customers against sales-programme business rules — replacing hours of daily manual review and sharply cutting false rejections.',
+    seoDescription:
+      'An automated pipeline that approves or rejects customers against sales-programme business rules, replacing hours of daily manual review.',
     lead:
       'On Apple’s EMEIA Sales Business Process Re-engineering & Systems team, programme eligibility was checked by hand: people opening records, cross-referencing systems and applying rules from memory. I co-built the pipeline that does it automatically, and the dashboards that show leadership how the programmes are performing.',
     cover: '/images/dash/customer-approval-agent.svg',
@@ -341,6 +355,8 @@ export const projects: Project[] = [
     tags: ['ml', 'automation'],
     summary:
       '28 standalone AI workflows turned into one shared, version-controlled skills library — plus a knowledge base that keeps Git and Notion in sync as a single source of truth.',
+    seoDescription:
+      '28 standalone AI workflows turned into one shared, version-controlled skills library, plus a knowledge base that keeps Git and Notion in sync.',
     lead:
       'A two-founder consultancy runs on prompts, scripts and agent workflows. Ours had grown into 28 separate ones, living in different folders and tools, so every improvement helped one person once. I turned them into a library both of us — and every coding agent we use — load the same way.',
     cover: '/images/dash/agent-skills-library.svg',
@@ -393,6 +409,7 @@ export const projects: Project[] = [
   {
     slug: 'vinted-tracker',
     title: 'Vinted Tracker — Reselling Analytics & AI Sales Agent',
+    seoTitle: 'Vinted Tracker, Reselling Analytics & AI Agent',
     eyebrow: 'PYTHON · STREAMLIT · SQLITE · LLM',
     org: 'Own product',
     brand: { wordmark: 'Vinted Tracker', accent: '#007782', accent2: '#2fa5ad' },
@@ -465,6 +482,8 @@ export const projects: Project[] = [
     tags: ['python', 'sql', 'automation', 'ml'],
     summary:
       'A personal pipeline that collects roles from official job-board APIs, scores them Hot/Warm/Cold, tracks them in SQLite, and builds a tailored CV per role — verified so it can never invent anything.',
+    seoDescription:
+      'A personal pipeline that collects roles from official job-board APIs, scores them Hot/Warm/Cold and builds a tailored, verified CV for each role.',
     lead:
       'Job searching is a data problem: many sources, inconsistent formats, and a CV that should be tailored every time. I built a pipeline that does the collecting and scoring, and a CV builder with a verifier that checks every title, date and number against a single source profile.',
     cover: '/images/dash/job-hunt-pipeline.svg',
@@ -516,6 +535,7 @@ export const projects: Project[] = [
     slug: 'blarneykey',
     trace: true,
     title: 'BlarneyKey — Private, Offline AI Dictation for macOS',
+    seoTitle: 'BlarneyKey, Offline AI Dictation for macOS',
     eyebrow: 'SWIFT · WHISPER · ON-DEVICE AI',
     org: 'Cork AI Consulting',
     brand: { wordmark: 'BlarneyKey', accent: '#1f8a4c', accent2: '#4cb878' },
@@ -866,6 +886,7 @@ export const projects: Project[] = [
   {
     slug: 'ocean-drones',
     title: 'Ocean Drones — Autonomous Marine Data Platform',
+    seoTitle: 'Ocean Drones, Autonomous Marine Data Platform',
     eyebrow: 'PYTHON · ML',
     org: 'FIAP',
     brand: { wordmark: 'DriftWatch', accent: '#0ea5a5', accent2: '#5fd0c9' },

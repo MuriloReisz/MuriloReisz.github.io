@@ -129,13 +129,6 @@ def skill_format(sections, ramp):
 def specs(p):
     s = p['slug']
     wm = p['wordmark']
-    if s == 'ai-opportunity-assessment':
-        return [
-            ('Assessment run', lambda a, r: stage_list([
-                ('Extract before writing', 'cited'), ('Size opportunities conservatively', 'sized'),
-                ('An honesty gate with teeth', 'gated'), ('Client-branded, human-reviewed', 'reviewed')], r)),
-            ('Report structure', lambda a, r: wireframe(['Opportunities', 'Hours returned', 'Cost'], 'Every figure traced to a line in the transcript', r)),
-        ]
     if s == 'customer-approval-agent':
         return [
             ('Scheduled run', lambda a, r: terminal([
@@ -181,7 +174,9 @@ def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     projects = {p['slug']: p for p in parse()}
     with tempfile.TemporaryDirectory() as tmp:
-        for slug in ['ai-opportunity-assessment', 'customer-approval-agent', 'instagram-dm-assistant',
+        # ai-opportunity-assessment has no gallery since 2 Dec 2026: its two
+        # pictures showed a design the engine never ran, and the cover says it all.
+        for slug in ['customer-approval-agent', 'instagram-dm-assistant',
                      'agent-skills-library', 'vinted-tracker', 'job-hunt-pipeline', 'blarneykey']:
             p = projects[slug]
             ramp = hex_ramp(p['accent'], p['accent2'])

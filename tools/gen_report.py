@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Generate the 9-page "AI Tools Assessment" sample report preview used in the
+Generate the 9-page "AI Assessment" sample report preview used in the
 carousel on /ai-services. These ship as plain .svg (the browser renders them
 directly, no rasterisation needed) sized 1400x800 to match how
 `.cs-gallery__media` actually displays them (aspect-ratio: 7/4, object-fit:
@@ -26,7 +26,7 @@ def footer(n: int, dark=False) -> str:
     return (
         f'<g opacity="{op}">'
         f'<circle cx="52" cy="{H-40}" r="4" fill="{PRIMARY}"/>'
-        f'<text x="66" y="{H-36}" font-family="{FONT}" font-size="13" fill="{col}">Murilo Reis &#183; AI Tools Assessment</text>'
+        f'<text x="66" y="{H-36}" font-family="{FONT}" font-size="13" fill="{col}">Murilo Reis &#183; AI Assessment</text>'
         f'<text x="{W-52}" y="{H-36}" text-anchor="end" font-family="{FONT}" font-size="13" fill="{col}">{n} / 9</text>'
         f'</g>'
     )
@@ -63,8 +63,8 @@ def cover():
     <rect width="{W}" height="{H}" fill="url(#cg)"/>
     <rect x="70" y="64" width="64" height="64" rx="15" fill="url(#badge)"/>
     <path d="M82 96 L92 76 L99 88 L108 76" fill="none" stroke="#ffffff" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="70" y="220" font-family="{FONT}" font-size="16" font-weight="700" letter-spacing="3" fill="#a78bfa">AI TOOLS ASSESSMENT</text>
-    <text x="70" y="286" font-family="{FONT}" font-size="52" font-weight="700" letter-spacing="-1.4" fill="#ffffff">Your AI Tools Assessment</text>
+    <text x="70" y="220" font-family="{FONT}" font-size="16" font-weight="700" letter-spacing="3" fill="#a78bfa">AI ASSESSMENT</text>
+    <text x="70" y="286" font-family="{FONT}" font-size="52" font-weight="700" letter-spacing="-1.4" fill="#ffffff">Your AI Assessment</text>
     <text x="70" y="332" font-family="{FONT}" font-size="21" fill="#c9c5e0">Where the hours are going, and what gets them back.</text>
     <line x1="70" y1="400" x2="380" y2="400" stroke="#3a3560" stroke-width="1.4"/>
     <text x="70" y="446" font-family="{FONT}" font-size="15" fill="#8f8ab8">Prepared for</text>

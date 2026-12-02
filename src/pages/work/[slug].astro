@@ -12,6 +12,7 @@ import AgentTrace from '../../components/AgentTrace.astro';
 import ScreensStrip from '../../components/ScreensStrip.astro';
 import { brandChipStyle, projects, type Project } from '../../data/projects';
 import { hexRamp } from '../../data/caseVisuals';
+import { site } from '../../data/site';
 
 export function getStaticPaths() {
   const total = projects.length;
@@ -72,11 +73,13 @@ const sections = [
 /** Section kickers number themselves off the live section list. */
 const step = (id: string) => pad(sections.findIndex((s) => s.id === id) + 1);
 
-const pageTitle = `${project.title} — ${project.org} case study`;
-const pageDesc = project.summary;
+// Head only. The project name, then whose site this is, inside the 60
+// characters a search result shows; the h1 below always uses the full title.
+const pageTitle = `${project.seoTitle ?? project.title} | ${site.name}`;
+const pageDesc = project.seoDescription ?? project.summary;
 ---
 
-<Layout title={pageTitle} description={pageDesc} ogImage={project.cover} wide>
+<Layout title={pageTitle} description={pageDesc} ogImage={project.cover} project={project} wide>
   <div class="cse-reader">
     <div class="reader__bar cse-bar">
       <a class="reader__back" href="/work/">
