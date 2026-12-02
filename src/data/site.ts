@@ -8,7 +8,9 @@ export const site = {
   brand: 'Murilo Reis',                 // company / personal brand (updated below via logo choice)
   name: 'Murilo Reis',                  // your full name
   // The headline role: job title first, then the company. The whole site tells
-  // this one story, so change it here and nowhere else.
+  // this one story. It is also written out in full sentences in the titles and
+  // descriptions of pages/index.astro and pages/cv.astro, so a change here
+  // needs the same change there.
   role: 'AI & Automation Engineer · Co-Founder, Cork AI Consulting',
   // The job title alone, for the spots where the full role is too long or the
   // company is already named right beside it: the home hero and the intro.

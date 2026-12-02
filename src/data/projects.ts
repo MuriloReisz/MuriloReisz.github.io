@@ -84,6 +84,10 @@ export function brandChipStyle(brand: ProjectBrand): string {
 export interface Project {
   slug: string;
   title: string;
+  /** The project name as it goes in the browser tab and search results, for
+      the few whose `title` runs past 60 characters once the site name is
+      added. Head only: the page itself always shows `title`. */
+  seoTitle?: string;
   eyebrow: string;
   org: string;
   period: string;
@@ -91,6 +95,9 @@ export interface Project {
   readMinutes: number;
   tags: ToolKey[];
   summary: string;
+  /** The meta description, for the few whose `summary` runs past the 155
+      characters a search result shows. Head only: cards keep `summary`. */
+  seoDescription?: string;
   lead: string;
   brand: ProjectBrand;
   cover: string;
@@ -143,6 +150,8 @@ export const projects: Project[] = [
     tags: ['ml', 'automation', 'python'],
     summary:
       'An agent that turns a discovery-call transcript into a client-branded, ROI-backed report — with an honesty check that blocks any claim the call didn’t support.',
+    seoDescription:
+      'An agent that turns a discovery-call transcript into a client-branded, ROI-backed report, with an honesty check that blocks any unsupported claim.',
     lead:
       'Cork AI Consulting sells one entry product: a paid AI Opportunity Assessment that finds where a business loses time and money and prices the fix. Writing each report by hand was slow and its quality depended on the writer. I built the engine that drafts it from the call itself, and a gate that refuses to let it overclaim.',
     cover: '/images/dash/ai-opportunity-assessment.svg',
@@ -212,6 +221,8 @@ export const projects: Project[] = [
     tags: ['automation', 'python', 'sql', 'tableau', 'ml'],
     summary:
       'An automated pipeline that approves or rejects customers against sales-programme business rules — replacing hours of daily manual review and sharply cutting false rejections.',
+    seoDescription:
+      'An automated pipeline that approves or rejects customers against sales-programme business rules, replacing hours of daily manual review.',
     lead:
       'On Apple’s EMEIA Sales Business Process Re-engineering & Systems team, programme eligibility was checked by hand: people opening records, cross-referencing systems and applying rules from memory. I co-built the pipeline that does it automatically, and the dashboards that show leadership how the programmes are performing.',
     cover: '/images/dash/customer-approval-agent.svg',
@@ -341,6 +352,8 @@ export const projects: Project[] = [
     tags: ['ml', 'automation'],
     summary:
       '28 standalone AI workflows turned into one shared, version-controlled skills library — plus a knowledge base that keeps Git and Notion in sync as a single source of truth.',
+    seoDescription:
+      '28 standalone AI workflows turned into one shared, version-controlled skills library, plus a knowledge base that keeps Git and Notion in sync.',
     lead:
       'A two-founder consultancy runs on prompts, scripts and agent workflows. Ours had grown into 28 separate ones, living in different folders and tools, so every improvement helped one person once. I turned them into a library both of us — and every coding agent we use — load the same way.',
     cover: '/images/dash/agent-skills-library.svg',
@@ -393,6 +406,7 @@ export const projects: Project[] = [
   {
     slug: 'vinted-tracker',
     title: 'Vinted Tracker — Reselling Analytics & AI Sales Agent',
+    seoTitle: 'Vinted Tracker, Reselling Analytics & AI Agent',
     eyebrow: 'PYTHON · STREAMLIT · SQLITE · LLM',
     org: 'Own product',
     brand: { wordmark: 'Vinted Tracker', accent: '#007782', accent2: '#2fa5ad' },
@@ -465,6 +479,8 @@ export const projects: Project[] = [
     tags: ['python', 'sql', 'automation', 'ml'],
     summary:
       'A personal pipeline that collects roles from official job-board APIs, scores them Hot/Warm/Cold, tracks them in SQLite, and builds a tailored CV per role — verified so it can never invent anything.',
+    seoDescription:
+      'A personal pipeline that collects roles from official job-board APIs, scores them Hot/Warm/Cold and builds a tailored, verified CV for each role.',
     lead:
       'Job searching is a data problem: many sources, inconsistent formats, and a CV that should be tailored every time. I built a pipeline that does the collecting and scoring, and a CV builder with a verifier that checks every title, date and number against a single source profile.',
     cover: '/images/dash/job-hunt-pipeline.svg',
@@ -516,6 +532,7 @@ export const projects: Project[] = [
     slug: 'blarneykey',
     trace: true,
     title: 'BlarneyKey — Private, Offline AI Dictation for macOS',
+    seoTitle: 'BlarneyKey, Offline AI Dictation for macOS',
     eyebrow: 'SWIFT · WHISPER · ON-DEVICE AI',
     org: 'Cork AI Consulting',
     brand: { wordmark: 'BlarneyKey', accent: '#1f8a4c', accent2: '#4cb878' },
@@ -866,6 +883,7 @@ export const projects: Project[] = [
   {
     slug: 'ocean-drones',
     title: 'Ocean Drones — Autonomous Marine Data Platform',
+    seoTitle: 'Ocean Drones, Autonomous Marine Data Platform',
     eyebrow: 'PYTHON · ML',
     org: 'FIAP',
     brand: { wordmark: 'DriftWatch', accent: '#0ea5a5', accent2: '#5fd0c9' },
