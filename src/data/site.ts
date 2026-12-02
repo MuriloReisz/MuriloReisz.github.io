@@ -151,6 +151,25 @@ export const keyPages = [
   { label: 'Playground', href: '/playground/', desc: 'Six interactive data models that run in the browser.' },
   // Built and deployed from another repository; this line is that page's own description.
   { label: 'Ireland house prices dashboard', href: '/ireland-house-prices/', desc: 'Median sale prices for every county in Ireland since 2010, from the official Residential Property Price Register.' },
+  // Also built and deployed from their own repositories.
+  { label: 'Rent or buy in Ireland calculator', href: '/rent-vs-buy-ireland/', desc: 'Compares renting and buying a home in any Irish county, starting from its median sale price in the Property Price Register.' },
+  { label: 'Concept websites', href: '/concept-sites/', desc: 'Concept websites he designed and built for made-up Irish small businesses, each with one interaction built for its trade.' },
+  { label: 'Website help chat demo', href: '/site-chat-widget/', desc: 'A help chat for a made-up plumber that answers only from the business FAQ and asks for a callback when unsure.' },
+  { label: 'Claude Code starter', href: '/claude-code-starter/', desc: 'His free, tested Claude Code setup: a hook that blocks secret files, a done notification and a session-notes skill.' },
+];
+
+// Live demos served on this domain from their own public repositories (each
+// repo is a GitHub Pages project site under muriloreisz.com). Rendered as the
+// "Live demos" grid on /work. Every business and dataset in them is either
+// public data (house prices) or made up and labelled as such on the page.
+export const liveDemos = [
+  { title: 'Ireland house prices dashboard', href: '/ireland-house-prices/', repo: `https://github.com/MuriloReisz/ireland-house-prices`, kind: 'Dashboard · public data', image: '/images/demos/ireland-house-prices.jpg', alt: 'Ireland house prices dashboard: national median by month and every county ranked.', desc: 'Every full-market home sale in Ireland since 2010, from the Property Price Register, by county and month.' },
+  { title: 'Rent or buy in Ireland?', href: '/rent-vs-buy-ireland/', repo: `https://github.com/MuriloReisz/rent-vs-buy-ireland`, kind: 'Calculator · public data', image: '/images/demos/rent-vs-buy.jpg', alt: 'Rent or buy calculator: county, price and mortgage sliders beside a chart of home equity against invested savings.', desc: 'Pick a county to start from its real median price, then compare owning with renting and investing, year by year.' },
+  { title: 'Sales dashboard from a shop’s spreadsheet', href: '/sales-dashboard-demo/', repo: `https://github.com/MuriloReisz/sales-dashboard-demo`, kind: 'Dashboard · made-up data', image: '/images/demos/sales-dashboard.jpg', alt: 'Sales dashboard for a made-up homeware shop: plain-English headline, four KPI cards and revenue by month against last year.', desc: 'A made-up homeware shop’s sales export turned into a one-file dashboard with Python: filters, trends and dark mode.' },
+  { title: 'Weekly sales report on autopilot', href: `https://github.com/MuriloReisz/n8n-weekly-sales-report`, repo: `https://github.com/MuriloReisz/n8n-weekly-sales-report`, kind: 'n8n workflow · made-up data', image: '/images/demos/n8n-weekly-report.jpg', alt: 'n8n workflow on a dark canvas beside the weekly sales email it sends.', desc: 'Every Monday an n8n workflow emails last week’s numbers, logs them to a sheet and pings Slack if revenue drops.' },
+  { title: 'Website help chat that answers from your FAQ', href: '/site-chat-widget/', repo: `https://github.com/MuriloReisz/site-chat-widget`, kind: 'Website chat · made-up business', image: '/images/demos/site-chat-widget.jpg', alt: 'Help chat for a made-up plumber answering a question and naming the FAQ entry it used.', desc: 'Answers only from the business’s own FAQ, names its source, and asks for a callback instead of guessing.' },
+  { title: 'Concept websites for small businesses', href: '/concept-sites/', repo: `https://github.com/MuriloReisz/concept-sites`, kind: 'Websites · made-up businesses', image: '/images/demos/concept-sites.jpg', alt: 'Gallery of concept websites for made-up Irish small businesses: a dentist, a boxing gym and a coastal hotel.', desc: 'Sites for made-up Irish businesses, each with one interaction built for its trade, from a dentist’s “I’m nervous” switch to a gym’s whiteboard.' },
+  { title: 'Claude Code starter', href: '/claude-code-starter/', repo: `https://github.com/MuriloReisz/claude-code-starter`, kind: 'Open source · Claude Code', image: '/images/demos/claude-code-starter.jpg', alt: 'Claude Code starter page: a terminal where a hook blocks reading a .env file, and 28 tests passing.', desc: 'Two hooks and a skill: keep Claude out of secret files, get a ping when it’s done, and leave notes for the next session.' },
 ];
 
 // Primary navigation ("Services" mega-menu targets each real route).
@@ -159,6 +178,7 @@ export const keyPages = [
 export const nav = {
   aboutMenu: [
     { label: 'Portfolio', href: '/work/' },
+    { label: 'Live demos', href: '/work/#demos' },
     { label: 'Experience', href: '/#experience' },
     { label: 'Certifications & Achievements', href: '/#achievements' },
     { label: 'Playground', href: '/playground/' },

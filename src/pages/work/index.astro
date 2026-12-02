@@ -15,6 +15,7 @@
 import Layout from '../../layouts/Layout.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import ProjectDash from '../../components/ProjectDash.astro';
+import LiveDemos from '../../components/LiveDemos.astro';
 import { projects, toolFilters } from '../../data/projects';
 
 const total = projects.length;
@@ -239,13 +240,15 @@ const orgCount = new Set(projects.map((p) => p.org)).size;
           Clear search
         </button>
       </div>
+    </div>
+  </section>
 
-      <!-- The one piece of live work here that is not a case study. It is built
-           and deployed from its own repository and only served under this
-           domain, so without this line nothing on the site would link to it. -->
-      <p style="padding-top:26px">
-        <a class="textlink" href="/ireland-house-prices/">See the Ireland house prices dashboard</a>
-      </p>
+  <!-- Live demos: built and deployed from their own repositories and served
+       under this domain, so this grid is what links the site to them. Its own
+       section, outside the projects list and its sticky search bar. -->
+  <section class="tile tile--white pc-demos">
+    <div class="inner">
+      <LiveDemos />
     </div>
   </section>
 

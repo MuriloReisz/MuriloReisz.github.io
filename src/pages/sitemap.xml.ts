@@ -42,6 +42,10 @@ const STATIC_ROUTES: Entry[] = [
 // address only, so search engines can still find them from this sitemap.
 const EXTERNAL_ROUTES: Entry[] = [
   { path: '/ireland-house-prices/' },
+  { path: '/rent-vs-buy-ireland/' },
+  { path: '/concept-sites/' },
+  { path: '/site-chat-widget/' },
+  { path: '/claude-code-starter/' },
 ];
 
 const ISO_DAY = /^\d{4}-\d{2}-\d{2}$/;
