@@ -213,6 +213,7 @@ export const projects: Project[] = [
   // name, no internal system, no figures beyond the CV's own wording.
   {
     slug: 'customer-approval-agent',
+    updated: '2026-12-21',
     trace: true,
     title: 'Customer-Approval Agent Pipeline',
     eyebrow: 'PLAYWRIGHT · SNOWFLAKE · CLAUDE CODE',
@@ -223,7 +224,7 @@ export const projects: Project[] = [
     readMinutes: 4,
     tags: ['automation', 'python', 'sql', 'tableau', 'ml'],
     summary:
-      'An automated pipeline that approves or rejects customers against sales-programme business rules — replacing hours of daily manual review and sharply cutting false rejections.',
+      'An automated pipeline that approves or rejects customers against sales-programme business rules, replacing hours of daily manual review and sharply cutting false rejections.',
     seoDescription:
       'An automated pipeline that approves or rejects customers against sales-programme business rules, replacing hours of daily manual review.',
     lead:
@@ -282,6 +283,7 @@ export const projects: Project[] = [
   // ---------------------------------------------------------------- 05
   {
     slug: 'instagram-dm-assistant',
+    updated: '2026-12-21',
     trace: true,
     title: 'Guardrailed Instagram DM Assistant',
     eyebrow: 'META MESSENGER PLATFORM · LLM · GUARDRAILS',
@@ -292,7 +294,7 @@ export const projects: Project[] = [
     readMinutes: 3,
     tags: ['ml', 'automation', 'cloud'],
     summary:
-      'A 24/7 assistant that answers customer enquiries in Instagram DMs within strict rules — and hands over to a person rather than ever making an answer up.',
+      'A 24/7 assistant that answers customer enquiries in Instagram DMs within strict rules, and hands over to a person when it does not know the answer.',
     lead:
       'Small businesses lose sales in their DMs: questions arrive at night and on weekends, and a slow reply is a lost customer. A chatbot that improvises is worse than no reply. This assistant answers only from approved facts and escalates everything else.',
     cover: '/images/dash/instagram-dm-assistant.svg',
@@ -344,6 +346,7 @@ export const projects: Project[] = [
   // ---------------------------------------------------------------- 06
   {
     slug: 'agent-skills-library',
+    updated: '2026-12-21',
     trace: true,
     title: 'Agent Skills Library & Knowledge Sync',
     eyebrow: 'CLAUDE CODE · CODEX · GIT · NOTION',
@@ -354,7 +357,7 @@ export const projects: Project[] = [
     readMinutes: 3,
     tags: ['ml', 'automation'],
     summary:
-      '28 standalone AI workflows turned into one shared, version-controlled skills library — plus a knowledge base that keeps Git and Notion in sync as a single source of truth.',
+      '28 standalone AI workflows turned into one shared, version-controlled skills library, plus a knowledge base that keeps Git and Notion in sync as a single source of truth.',
     seoDescription:
       '28 standalone AI workflows turned into one shared, version-controlled skills library, plus a knowledge base that keeps Git and Notion in sync.',
     lead:
@@ -408,7 +411,8 @@ export const projects: Project[] = [
   // shown in full.
   {
     slug: 'vinted-tracker',
-    title: 'Vinted Tracker — Reselling Analytics & AI Sales Agent',
+    updated: '2026-12-21',
+    title: 'Vinted Tracker: Reselling Analytics & AI Sales Agent',
     seoTitle: 'Vinted Tracker, Reselling Analytics & AI Agent',
     eyebrow: 'PYTHON · STREAMLIT · SQLITE · LLM',
     org: 'Own product',
@@ -472,6 +476,7 @@ export const projects: Project[] = [
   // ---------------------------------------------------------------- 08
   {
     slug: 'job-hunt-pipeline',
+    updated: '2026-12-21',
     title: 'Truthful Job-Search Pipeline',
     eyebrow: 'PYTHON · SQLITE · CLI · AGENTS',
     org: 'Personal project',
@@ -481,7 +486,7 @@ export const projects: Project[] = [
     readMinutes: 3,
     tags: ['python', 'sql', 'automation', 'ml'],
     summary:
-      'A personal pipeline that collects roles from official job-board APIs, scores them Hot/Warm/Cold, tracks them in SQLite, and builds a tailored CV per role — verified so it can never invent anything.',
+      'A personal pipeline that collects roles from official job-board APIs, scores them Hot/Warm/Cold, tracks them in SQLite, and builds a tailored CV per role, checked so it never invents anything.',
     seoDescription:
       'A personal pipeline that collects roles from official job-board APIs, scores them Hot/Warm/Cold and builds a tailored, verified CV for each role.',
     lead:
@@ -533,8 +538,9 @@ export const projects: Project[] = [
   // ---------------------------------------------------------------- 09
   {
     slug: 'blarneykey',
+    updated: '2026-12-21',
     trace: true,
-    title: 'BlarneyKey — Private, Offline AI Dictation for macOS',
+    title: 'BlarneyKey: Private, Offline AI Dictation for macOS',
     seoTitle: 'BlarneyKey, Offline AI Dictation for macOS',
     eyebrow: 'SWIFT · WHISPER · ON-DEVICE AI',
     org: 'Cork AI Consulting',
@@ -544,7 +550,7 @@ export const projects: Project[] = [
     readMinutes: 3,
     tags: ['ml', 'automation'],
     summary:
-      'Push-to-talk dictation for the Mac that runs Whisper on the Neural Engine — no network, no subscription, nothing leaves the machine.',
+      'Push-to-talk dictation for the Mac that runs Whisper on the Neural Engine: no network, no subscription, nothing leaves the machine.',
     lead:
       'Cloud dictation sends every word you say to someone else’s server, and charges monthly for it. Douglas and I built BlarneyKey to prove the opposite: fast, accurate speech-to-text that runs entirely on the Mac, free, and open on GitHub.',
     cover: '/images/dash/blarneykey.svg',
@@ -593,6 +599,7 @@ export const projects: Project[] = [
   // ---------------------------------------------------------------- 01
   {
     slug: 'freelance-automation-bi',
+    updated: '2026-12-21',
     title: 'Freelance Automation & BI Solutions',
     eyebrow: 'PYTHON · RPA · SQL',
     org: 'Freelance',
@@ -602,7 +609,7 @@ export const projects: Project[] = [
     readMinutes: 5,
     tags: ['python', 'sql', 'powerbi', 'automation', 'excel'],
     summary:
-      'End-to-end data and automation delivery for small European teams — from first consultation to a deployed pipeline they own.',
+      'End-to-end data and automation delivery for small European teams, from first consultation to a deployed pipeline they own.',
     lead:
       'A rolling engagement rather than a single project: multiple clients, the same underlying problem. Skilled people spending their week moving data between systems by hand. I take those processes end to end — consultation, architecture, build, deployment, handover — and the manual effort typically falls by around 80%.',
     cover: '/images/dash/freelance-automation-bi.png',
@@ -740,6 +747,7 @@ export const projects: Project[] = [
   // is an illustrative composite rather than a delivered client result.
   {
     slug: 'drawing-to-cad-automation',
+    updated: '2026-12-21',
     title: 'Drawing-to-CAD Conversion Pipeline',
     eyebrow: 'AI · AUTOMATION',
     org: 'Cork AI Consulting · architecture practice',
@@ -749,7 +757,7 @@ export const projects: Project[] = [
     readMinutes: 6,
     tags: ['ml', 'automation', 'python'],
     summary:
-      'Hand-drawn and scanned plans turned into dimensioned, editable CAD geometry — with the dimensions checked, not guessed.',
+      'Hand-drawn and scanned plans turned into dimensioned, editable CAD geometry, with every dimension checked against the source.',
     lead:
       'An architecture practice was redrawing survey sketches and scanned legacy plans in CAD by hand, one set at a time. I built a pipeline that lifts the geometry automatically and — the part that actually matters — validates every dimension against the source before anything reaches a drafter. A conversion that is 95% right is not useful in this trade; it is a rework ticket.',
     cover: '/images/dash/drawing-to-cad-automation.png',
@@ -885,7 +893,8 @@ export const projects: Project[] = [
   // ---------------------------------------------------------------- 04
   {
     slug: 'ocean-drones',
-    title: 'Ocean Drones — Autonomous Marine Data Platform',
+    updated: '2026-12-21',
+    title: 'Ocean Drones: Autonomous Marine Data Platform',
     seoTitle: 'Ocean Drones, Autonomous Marine Data Platform',
     eyebrow: 'PYTHON · ML',
     org: 'FIAP',

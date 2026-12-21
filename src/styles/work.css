@@ -125,9 +125,10 @@
   font-variant-numeric: tabular-nums;
 }
 [data-theme="dark"] .pc-chip__n { background: rgba(255, 255, 255, 0.12); }
-/* On the selected chip the count sits on the accent fill. */
+/* On the selected chip the count sits on the accent fill. A dark tint, not a
+   white one: white text on a whitened accent fell to 3.1:1 (WCAG wants 4.5). */
 .pc-chip[aria-pressed="true"] .pc-chip__n {
-  background: rgba(255, 255, 255, 0.24);
+  background: rgba(0, 0, 0, 0.2);
   color: #fff;
 }
 
@@ -360,7 +361,9 @@
   margin-top: 6px;
 }
 /* dt/dd reversed visually: number first, label under it. */
-.pc-stat { display: flex; flex-direction: column-reverse; gap: 3px; flex: 1 1 0; min-width: 84px; }
+/* Basis 84px with the default min-width: a long figure like "Multi-$bn" wraps
+   its stat to the next line instead of running into its neighbour. */
+.pc-stat { display: flex; flex-direction: column-reverse; gap: 3px; flex: 1 1 84px; }
 .pc-stat__l { font-size: 11.5px; line-height: 1.35; letter-spacing: -0.1px; color: var(--color-ink-48); }
 .pc-stat__v { margin: 0; }
 .pc-stat__n {
@@ -774,9 +777,13 @@
 @media (max-width: 640px) {
   .pc-grid { grid-template-columns: minmax(0, 1fr); gap: 18px; }
   .pc-hero__h1 { max-width: none; }
-  /* The navbar stays 56px tall at every width, so the sticky offset holds. */
-  .pc-toolbar { padding: 14px 0 12px; }
+  /* Not sticky on phones: search, nine chips and sort stack to ~300px, over a
+     third of the screen, and would sit on top of every card while scrolling. */
+  .pc-toolbar { position: static; padding: 14px 0 12px; }
   .pc-toolbar__row--find { flex-direction: column; align-items: stretch; gap: 10px; }
+  /* In the column layout the desktop basis (320px) became a height, and the
+     sticky toolbar grew to ~350px tall on phones. */
+  .pc-search { flex: 0 0 auto; }
   .pc-search__clear-t { display: none; }
   .pc-search__input { padding-right: 46px; }
   .pc-sort__label { display: none; }

@@ -153,6 +153,9 @@ if (project) {
       // The cover as it is, SVG included: unlike a social card, a search
       // engine reads SVG, and this is the picture of the work itself.
       image: abs(project.cover),
+      ...(project.updated ? { dateModified: project.updated } : {}),
+      keywords: project.stack.join(', '),
+      inLanguage: 'en',
       author: { '@id': personId },
       isPartOf: { '@id': websiteId },
     }

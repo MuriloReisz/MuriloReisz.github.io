@@ -27,7 +27,7 @@ const orgCount = new Set(projects.map((p) => p.org)).size;
 
 <Layout
   title="Portfolio, AI and automation case studies | Murilo Reis"
-  description={`${total} analytics, AI and automation case studies — dashboards, pipelines and automation, each written up end to end with the value, time and effort involved.`}
+  description={`${total} analytics, AI and automation case studies: dashboards, pipelines and automation, each written up end to end with the value, time and effort involved.`}
   ogImage="/images/proposal-overview.svg"
   wide
 >
@@ -137,6 +137,7 @@ const orgCount = new Set(projects.map((p) => p.org)).size;
               <button
                 class="pc-search__clear"
                 type="button"
+                aria-label="Clear search"
                 data-filter-clear
                 data-filter-target="#pc-projects"
               >

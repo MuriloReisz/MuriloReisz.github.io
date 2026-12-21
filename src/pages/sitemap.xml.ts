@@ -29,7 +29,7 @@ interface Entry {
 // When a page below changes, set its own `lastmod` to that day.
 const STATIC_ROUTES: Entry[] = [
   { path: '/', lastmod: '2026-12-02', priority: '1.0', changefreq: 'monthly' },
-  { path: '/work/', lastmod: '2026-12-02', priority: '0.9', changefreq: 'monthly' },
+  { path: '/work/', lastmod: '2026-12-21', priority: '0.9', changefreq: 'monthly' },
   { path: '/playground/', lastmod: '2026-12-02', priority: '0.8', changefreq: 'monthly' },
   { path: '/services/', lastmod: '2026-12-02', priority: '0.8', changefreq: 'monthly' },
   { path: '/ai-services/', lastmod: '2026-12-02', priority: '0.8', changefreq: 'monthly' },

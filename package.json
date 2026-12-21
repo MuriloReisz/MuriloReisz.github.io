@@ -7,7 +7,7 @@
     "dev": "astro dev",
     "start": "astro dev",
     "build": "astro build && node tools/csp.mjs",
-    "typecheck": "npm i --no-save --no-audit --no-fund @astrojs/check typescript && astro check",
+    "typecheck": "npm i --no-save --no-audit --no-fund @astrojs/check@0.9.12 @astrojs/astro2tsx@0.1.5 typescript && astro check",
     "preview": "astro preview",
     "astro": "astro"
   },

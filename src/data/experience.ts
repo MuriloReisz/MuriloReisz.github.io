@@ -24,7 +24,7 @@ export const experience: Role[] = [
     org: 'Cork AI Consulting',
     dates: 'Sep 2026 — Present',
     place: 'Cork, Ireland',
-    logo: '/images/logo-icon.png',
+    logo: '/images/logo-icon-96.png',
     intro:
       'AI, data and automation for small and mid-sized Irish businesses, co-founded with Douglas Woollam. Every engagement is scoped around a <strong>measurable outcome</strong> — hours returned or cost avoided — and run end to end: discovery, build, validation, handover.',
     tools: 'Claude Code · Codex CLI · Claude API · MCP · Python · SQL · JavaScript/Node · Swift · Playwright · n8n · Tableau · Power BI · GCP · Vercel · Notion',
@@ -61,7 +61,7 @@ export const experience: Role[] = [
     org: 'Independent',
     dates: 'Oct 2024 — Sep 2026',
     place: 'Remote',
-    logo: '/images/logo-icon.png',
+    logo: '/images/logo-icon-96.png',
     intro: 'Data and automation projects for multiple clients, from first consultation to deployed solution. Continued as Cork AI Consulting from September 2026.',
     tools: 'Python (Pandas, Playwright, Selenium) · SQL · Spark · BigQuery · Azure · RPA (UiPath, PyAutoGUI) · n8n · Zapier · Power BI · Git',
     points: [

@@ -40,6 +40,9 @@ jobs:
       # bakes internal URLs into it and `npm ci` above then fails. That has
       # already broken this deploy once. Keeping it off the lockfile keeps the
       # lockfile reproducible from the public registry.
+      # The checker versions are pinned in package.json: @astrojs/astro2tsx
+      # 0.1.6 (7 Dec 2026) fails on every .astro file ("convertToTsx is not a
+      # function"), which made this step, and so every deploy, fail.
       - name: Type-check
         run: npm run typecheck
       - run: npm run build
